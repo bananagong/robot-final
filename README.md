@@ -4,6 +4,25 @@
 
 工作台包含 B3 方向示范抓取、ACT-PushT 视觉推块和 RoboTwin 2.0 多形状泛化推动。三项任务共用网页入口，可连接同一台 GPU 服务器运行。
 
+## 泛化推动
+
+在 RoboTwin 2.0 仿真桌面上，机械臂要把每个物块推到它自己的目标轮廓。这个演示可以观察同一套冻结的 DP3+ 策略和 `unified_v36` 规划器遇到新形状时的表现。网页有 10 种形状可选，每局选 1–3 种，每种最多放一个。
+
+| 训练时见过的 7 种形状 | 训练时未见的 3 种形状 |
+|---|---|
+| T 形、L 形、十字形、长方形、正方形、三角形、五边形 | 梯形、六边形、不对称形 |
+
+在工作台顶部打开「泛化推动」。**普通模式**可以拖动、旋转物块和目标轮廓。**随机放置**按种子生成布局。要复现下面的三物块回合，选择随机放置，依次选六边形、正方形、梯形，输入种子 `30200000`，再开始运行。运行时可看机械臂画面和每个物块的覆盖率。
+
+下面两局都已完成。覆盖率表示物块与它的目标轮廓重合的程度，表中列的是各自回合结束时的值。
+
+| 模式 | 各物块最终覆盖率 | 规划步数 | 录像与原始结果 |
+|---|---|---:|---|
+| 普通摆放 | 六边形 96.2%、正方形 93.7% | 19 | [双物块录像](results/web_model_runs/rw-39daf5cdb4f54076af5f24ceeb775607/preview.mp4) · [结果 JSON](results/web_model_runs/rw-39daf5cdb4f54076af5f24ceeb775607/result.json) |
+| 随机放置 | 六边形 91.6%、正方形 93.7%、梯形 95.7% | 95 | [三物块录像](results/web_model_runs/rw-b50fe9ee87ba4774a47bbc824c315218/preview.mp4) · [结果 JSON](results/web_model_runs/rw-b50fe9ee87ba4774a47bbc824c315218/result.json) |
+
+点录像链接即可查看文件，也可以用 GitHub 的 **Download raw file** 下载播放。要自己选形状运行，请按指南连接现有 GPU 服务，或在自己的 NVIDIA GPU 上安装后端。[三任务安装与运行指南](pj7/README.md) · [泛化策略与发布清单](pj7/generalized/)
+
 ## B3 抓取项目
 
 MuJoCo + robosuite 的三色方块抓取项目，包含冻结的 B3a 模型、四阶段 OSC 执行器、训练/验证示范、全部训练状态与研究评测记录。
@@ -37,15 +56,16 @@ python scripts/run_b3.py --gpu 1 --color red
 
 ## 统一网页工作台
 
-统一工作台位于 [`website/`](website/)。顶部可以切换「B3 抓取」和「ACT‑PushT」。
+统一工作台顶部可以切换「B3 抓取」「ACT‑PushT」和「泛化推动」。[网站源码](website/)
 
 - **B3 抓取**：B3 是原抓取项目的实验编号。网页固定运行「方向示范」，请求使用 `controller: "direction"`。旧 B3 策略、命令行和历史记录继续保留。
 - **ACT‑PushT**：支持种子复现、手动摆放 T 块和目标轮廓。运行后显示大幅俯视画面，可切换三维视图、停止运行、返回编辑并回看录像。
-- **结果记录**：本次实验结果位于 [`results/`](results/)，包括 B3 基线、方向示范、ACT‑PushT 回合、视频、图片、JSON 和 CSV。
+- **泛化推动**支持在 RoboTwin 2.0 中摆放多种形状，逐个查看推动结果。[玩法和录像](#泛化推动)
+- **结果记录**包括 B3 基线、方向示范、ACT‑PushT 和泛化推动的回合数据与录像。[实验结果](results/)
 
 Windows 双击 `website/启动模型网站.cmd`，等待 WSL 中的模型服务就绪后打开 `http://localhost:4180`。详细安装、模型服务和接口说明见 [`website/README.md`](website/README.md) 与 [`website/API.md`](website/API.md)。
 
-网页使用本机 Ubuntu / WSL 的 CUDA、EGL、MuJoCo 和 robosuite。模型权重留在本机，不会上传到浏览器或 Git 仓库。网站改动不改变冻结 B3 权重和原始评测结果。
+B3 和 ACT‑PushT 通过 MuJoCo 与 robosuite 运行，泛化推动通过 RoboTwin 2.0 与 SAPIEN 运行。浏览器可连接本机或远程 GPU 后端。[三任务连接与部署步骤](pj7/README.md)
 
 ## 权重和完整数据
 
