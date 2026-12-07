@@ -1,0 +1,230 @@
+{
+  "target_color": "red",
+  "body_ids": {
+    "yellow": 25,
+    "red": 26,
+    "blue": 27
+  },
+  "body_names": {
+    "yellow": "red_cube_main",
+    "red": "yellow_cube_main",
+    "blue": "blue_cube_main"
+  },
+  "initial_positions": {
+    "yellow": [
+      -0.018221983265180656,
+      0.034969873162350444,
+      0.8199092383889123
+    ],
+    "red": [
+      -0.030874265689883905,
+      -0.024520706625197786,
+      0.8199092383889123
+    ],
+    "blue": [
+      0.021866971088645024,
+      -0.1096591908301406,
+      0.8199092383889123
+    ]
+  },
+  "initial_heights": {
+    "yellow": 0.8199092383889123,
+    "red": 0.8199092383889123,
+    "blue": 0.8199092383889123
+  },
+  "layout": {
+    "seed": 24110000,
+    "level": "pj7_dense_dev",
+    "suite": "pj7_dense_dev",
+    "category": "close",
+    "xy": [
+      [
+        -0.018221983265224652,
+        0.034969873161411785
+      ],
+      [
+        -0.030874265689834736,
+        -0.02452070662423908
+      ],
+      [
+        0.021866971088665893,
+        -0.10965919083005558
+      ]
+    ],
+    "yaw": [
+      -0.04686289384501591,
+      -0.023043061242563223,
+      0.14269522938601165
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "geometry_id": "e20207522fabd82253cc3b5b696082cbd5b3f4f0cc4900163385275e1411445f",
+    "scenario_id": "e20207522fabd822",
+    "rendering_seed": 24110001,
+    "color_assignment_index": 0,
+    "close_pair_slots": [
+      0,
+      1
+    ],
+    "pair_center_distance_m": 0.060821125719481624,
+    "minimum_footprint_gap_m": 0.01954729473407995
+  },
+  "geometry_id": "e20207522fabd82253cc3b5b696082cbd5b3f4f0cc4900163385275e1411445f",
+  "physical_slot_body_ids": [
+    25,
+    26,
+    27
+  ],
+  "physical_slot_positions": [
+    [
+      -0.018221983265180656,
+      0.034969873162350444,
+      0.8199092383889123
+    ],
+    [
+      -0.030874265689883905,
+      -0.024520706625197786,
+      0.8199092383889123
+    ],
+    [
+      0.021866971088645024,
+      -0.1096591908301406,
+      0.8199092383889123
+    ]
+  ],
+  "physical_slot_quaternions": [
+    [
+      0.9997254962072003,
+      4.271550053185103e-16,
+      -1.1117653066535094e-17,
+      -0.023429302876252514
+    ],
+    [
+      0.9999336279002937,
+      -4.3383424265715417e-16,
+      1.6659134035876858e-17,
+      -0.01152127571742731
+    ],
+    [
+      0.9974558384642945,
+      -3.9623293012956165e-17,
+      1.6500129449975718e-17,
+      0.07128709780522145
+    ]
+  ],
+  "target_physical_slot": 1,
+  "actual_camera_positions": {
+    "color_front": [
+      0.0,
+      -0.52,
+      1.23
+    ],
+    "color_side": [
+      0.52,
+      0.02,
+      1.23
+    ]
+  },
+  "actual_light_diffuse": [
+    [
+      0.699999988079071,
+      0.699999988079071,
+      0.699999988079071
+    ]
+  ],
+  "actor": "B3_frozen",
+  "controller": "original",
+  "seed": 24110000,
+  "directory": "episodes/layout_000/red/B3_frozen",
+  "initial_rgb_sha256": "af283a4236f9948bc551fb3474e3af1b4c2fd99682a076a11576faf42be0aef3",
+  "initial_robot_state": [
+    -2.889907280492765e-12,
+    0.19634954631328583,
+    -8.182261292122295e-12,
+    -2.6179938316345215,
+    1.262299184449922e-12,
+    2.9415926933288574,
+    0.7853981852531433,
+    0.03890490531921387,
+    -0.03890503942966461,
+    -0.10276829451322556,
+    -5.4218829946550695e-12,
+    1.011043906211853,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "success": true,
+  "wrong_color_grasp": false,
+  "wrong_colors": [],
+  "control_steps": 85,
+  "hold_streak": 40,
+  "max_hold_streak": 40,
+  "holding_failure_events": 0,
+  "reached_height": true,
+  "collision_steps": 15,
+  "collision_events": 1,
+  "max_collision_force_n": 87.12203922417672,
+  "collision_physics_steps": 340,
+  "collision_types": [
+    "robot_distractor"
+  ],
+  "max_lift_m": 0.05717724797505941,
+  "target_grasped_ever": true,
+  "lift_m": 0.05605821368512642,
+  "linear_speed_m_s": 0.0006056009133761564,
+  "angular_speed_rad_s": 0.0016167287673334461,
+  "hold_drift_m": 0.0006722364277856213,
+  "target_grasped": true,
+  "grasp_by_color": {
+    "yellow": false,
+    "red": true,
+    "blue": false
+  },
+  "recent_target_grasp": true,
+  "height_ok": true,
+  "stable_now": true,
+  "collisions": [],
+  "holding_failed": false,
+  "collision_sample_hz": 500,
+  "hold_sample_hz": 20,
+  "collision_free_success": false,
+  "command_reversals_all": 0,
+  "command_reversals_within_phase": 0,
+  "motion_reversals_all": 0,
+  "motion_reversals_within_phase": 0,
+  "post_close_idle_steps": 0,
+  "empty_gripper_wait_steps": 0,
+  "no_progress_steps": 6,
+  "valid_hold_steps": 40,
+  "hold_attempt_steps": 44,
+  "phase_control_steps": {
+    "approach": 11,
+    "align": 18,
+    "close": 8,
+    "lift_hold": 48
+  },
+  "non_hold_control_steps": 45,
+  "policy_queries": 32,
+  "physical_eef_path_m": 0.28073673365812735,
+  "contact_retries": 0,
+  "eligible": false,
+  "rejection_reasons": [
+    "unwanted_collision"
+  ],
+  "close_XY_error_m": 0.010987377576455272,
+  "outcome": "success",
+  "relative_MAE_m": [
+    0.006447401285406846,
+    0.0019627867466254795,
+    0.0012785856771506399
+  ],
+  "pregrasp_MAE_m": null
+}

@@ -1,0 +1,23 @@
+{
+  "seed": 30200000,
+  "model": "full-vision",
+  "checkpoint_sha256": "14baebb6f30200e029c86f887a40e004055017a7aedf4bba4ffb5985fa6a0a3c",
+  "success": true,
+  "steps": 1212,
+  "max_coverage": 0.9541720707246423,
+  "max_tilt": 0.0016656023713606065,
+  "termination": "coverage",
+  "control_hz": 20,
+  "video_fps": 10,
+  "video": "/home/banus/ACT-PushT-review/source/ACT-\u63a8T/preview_videos/seed_30200000_20261128_185027_908898/preview.mp4",
+  "inference": {
+    "n_action_steps": 14,
+    "action_schedule": [
+      14,
+      18,
+      16,
+      20
+    ],
+    "mc_dropout_on_freeze": true
+  }
+}

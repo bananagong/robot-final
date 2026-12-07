@@ -1,0 +1,1442 @@
+[
+  {
+    "seed": 611900004,
+    "stream_seed": 6119,
+    "proposal_index": 4,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.1263973981778669,
+        0.12981519171465508
+      ],
+      [
+        -0.09868893813324117,
+        -0.025157973713553383
+      ],
+      [
+        0.116054242722991,
+        -0.021521355591563
+      ]
+    ],
+    "yaw": [
+      0.11357674671751422,
+      0.17547117838337034,
+      0.020926899519688014
+    ],
+    "colors_by_slot": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "211420f5771f148bfdde386188c1afc9ca54d6064a6afb307155c93a7bf1c214",
+    "rendering_seed": 1511900005,
+    "scenario_id": "211420f5771f148b_local_development",
+    "features": {
+      "distances_m": [
+        0.15168958901431212,
+        0.21477397122467523,
+        0.27327740630501474
+      ],
+      "minimum_center_distance_m": 0.15168958901431212,
+      "area_ratio": 0.4346631277094847,
+      "edge_distance_m": 0.015184808285344908
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900006,
+    "stream_seed": 6119,
+    "proposal_index": 6,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.11142395527429935,
+        0.01300682162804112
+      ],
+      [
+        0.028989800562433665,
+        -0.031397080460728075
+      ],
+      [
+        -0.05636236408348001,
+        0.1343981905932188
+      ]
+    ],
+    "yaw": [
+      0.1807848282758694,
+      -0.3163611423339161,
+      -0.03330800975695586
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "blue",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "a7bfcab0c799083237d89e06957fbae74e9fc3a9edb81eadd2e7c2ea93c951cd",
+    "rendering_seed": 1511900007,
+    "scenario_id": "a7bfcab0c7990832_local_development",
+    "features": {
+      "distances_m": [
+        0.13329532356277476,
+        0.1472675434333264,
+        0.1864753707962391
+      ],
+      "minimum_center_distance_m": 0.13329532356277476,
+      "area_ratio": 0.5604903725217154,
+      "edge_distance_m": 0.010601809406781182
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900008,
+    "stream_seed": 6119,
+    "proposal_index": 8,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.038952860925249355,
+        -0.11651704940220452
+      ],
+      [
+        0.06540861240577747,
+        0.022344922573224346
+      ],
+      [
+        -0.1130458170124809,
+        0.015819286224474982
+      ]
+    ],
+    "yaw": [
+      -0.022795392744287934,
+      -0.015680565070428587,
+      0.2911616520626912
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "bc368937d88305540a258422616c1b31388d00738e6774b79d77d487f6973a2d",
+    "rendering_seed": 1511900009,
+    "scenario_id": "bc368937d8830554_local_development",
+    "features": {
+      "distances_m": [
+        0.1413596620231679,
+        0.17857370273573955,
+        0.20153536618150922
+      ],
+      "minimum_center_distance_m": 0.1413596620231679,
+      "area_ratio": 0.6058594671557407,
+      "edge_distance_m": 0.028482950597795473
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900012,
+    "stream_seed": 6119,
+    "proposal_index": 12,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.0290942388761517,
+        0.0266960573341761
+      ],
+      [
+        -0.12649902647831374,
+        -0.07669988051515947
+      ],
+      [
+        -0.06252886879687138,
+        0.01980989804116881
+      ]
+    ],
+    "yaw": [
+      0.040521823027607595,
+      -0.2992502058353913,
+      0.20311434082161262
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "blue",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "042ce42851adf54c047837b11ca3d406a6f1a01919935dbfdbf4b497b9deefda",
+    "rendering_seed": 1511900013,
+    "scenario_id": "042ce42851adf54c_local_development",
+    "features": {
+      "distances_m": [
+        0.09188151636466962,
+        0.11578565727576158,
+        0.18681537460125908
+      ],
+      "minimum_center_distance_m": 0.09188151636466962,
+      "area_ratio": 0.24074558576459643,
+      "edge_distance_m": 0.018500973521686254
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900014,
+    "stream_seed": 6119,
+    "proposal_index": 14,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.029209016498628435,
+        -0.04669445924674438
+      ],
+      [
+        0.09469164650507547,
+        0.018902537825519233
+      ],
+      [
+        0.13101050157442365,
+        0.12732634852875083
+      ]
+    ],
+    "yaw": [
+      -0.10354407812792393,
+      -0.08033643665521067,
+      -0.2832121921345474
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "c00b790d0ccc97db3a97ce54eb4bd60ec140cdd57c26d195034f52d6f6679466",
+    "rendering_seed": 1511900015,
+    "scenario_id": "c00b790d0ccc97db_local_development",
+    "features": {
+      "distances_m": [
+        0.114345012838158,
+        0.14019393823434723,
+        0.23654499679848848
+      ],
+      "minimum_center_distance_m": 0.114345012838158,
+      "area_ratio": 0.19750984635837693,
+      "edge_distance_m": 0.013989498425576341
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900017,
+    "stream_seed": 6119,
+    "proposal_index": 17,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.0793021994255677,
+        0.08684575943389186
+      ],
+      [
+        -0.021106882363127827,
+        -0.03497128177491739
+      ],
+      [
+        0.028773501289715814,
+        0.09329667818937074
+      ]
+    ],
+    "yaw": [
+      -0.04038596563942337,
+      0.037212820267250424,
+      0.07951993643579053
+    ],
+    "colors_by_slot": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "890254a5518f5b8464b291408a60a1894d59c46eaec89b89871ffdaa0c52b933",
+    "rendering_seed": 1511900018,
+    "scenario_id": "890254a5518f5b84_local_development",
+    "features": {
+      "distances_m": [
+        0.10826805363489879,
+        0.13500402385435273,
+        0.1376252964638227
+      ],
+      "minimum_center_distance_m": 0.10826805363489879,
+      "area_ratio": 0.7149080794235148,
+      "edge_distance_m": 0.051703321810629255
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900020,
+    "stream_seed": 6119,
+    "proposal_index": 20,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.14192403130901773,
+        0.0005778690743164228
+      ],
+      [
+        0.05365459651767343,
+        -0.015255329286399028
+      ],
+      [
+        -0.01578246558889998,
+        -0.14431705597057093
+      ]
+    ],
+    "yaw": [
+      0.09572418248587417,
+      -0.11905670168609375,
+      -0.061779153179746804
+    ],
+    "colors_by_slot": [
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "6b880b174b5448c050b0208e96050ef4ce60ea597b79d417f43fb4cd9cd632b9",
+    "rendering_seed": 1511900021,
+    "scenario_id": "6b880b174b5448c0_local_development",
+    "features": {
+      "distances_m": [
+        0.08967822081594364,
+        0.1465552281179079,
+        0.2141632052140994
+      ],
+      "minimum_center_distance_m": 0.08967822081594364,
+      "area_ratio": 0.22441072172997426,
+      "edge_distance_m": 0.0006829440294290612
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900022,
+    "stream_seed": 6119,
+    "proposal_index": 22,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.04701392204602935,
+        -0.03636113497475335
+      ],
+      [
+        -0.023654918636046546,
+        0.13250727930773085
+      ],
+      [
+        0.11331767554608804,
+        0.13729937488463914
+      ]
+    ],
+    "yaw": [
+      0.09033291969309243,
+      0.15973694072146039,
+      -0.1811647172796771
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "549a1da94c0521c9e06ba16d8328b822aed9358b84ff61386e0bd73ce84832f6",
+    "rendering_seed": 1511900023,
+    "scenario_id": "549a1da94c0521c9_local_development",
+    "features": {
+      "distances_m": [
+        0.13705639619150198,
+        0.17047634552215243,
+        0.23635607432656522
+      ],
+      "minimum_center_distance_m": 0.13705639619150198,
+      "area_ratio": 0.41204221537502284,
+      "edge_distance_m": 0.0077006251153608485
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900023,
+    "stream_seed": 6119,
+    "proposal_index": 23,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.08933637752903709,
+        0.10306963315134438
+      ],
+      [
+        -0.0649072556379158,
+        -0.0006096860510945157
+      ],
+      [
+        0.10789699774122954,
+        0.09050368928317781
+      ]
+    ],
+    "yaw": [
+      -0.016215493300015316,
+      -0.03840114062620348,
+      0.3483907584739234
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "blue",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "79f83778c99d9b4cc469b8b255d91f7a6186a2503c2be5dcddc0576273f10ddf",
+    "rendering_seed": 1511900024,
+    "scenario_id": "79f83778c99d9b4c_local_development",
+    "features": {
+      "distances_m": [
+        0.10651846425222472,
+        0.1953534160201143,
+        0.19763326457304634
+      ],
+      "minimum_center_distance_m": 0.10651846425222472,
+      "area_ratio": 0.5156838352010038,
+      "edge_distance_m": 0.037103002258770446
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900024,
+    "stream_seed": 6119,
+    "proposal_index": 24,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.07898028155884443,
+        -0.02950384765018725
+      ],
+      [
+        0.14370948066477077,
+        0.08516128341784174
+      ],
+      [
+        0.057822127641343646,
+        0.09139759747592857
+      ]
+    ],
+    "yaw": [
+      -0.11342935243835969,
+      0.12318480133660781,
+      -0.30731771914952744
+    ],
+    "colors_by_slot": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "378fadbf396e816a6d70e1021c84401fdfaa6ff5d78badb8be808d44c5de8448",
+    "rendering_seed": 1511900025,
+    "scenario_id": "378fadbf396e816a_local_development",
+    "features": {
+      "distances_m": [
+        0.08611346597601265,
+        0.12273885656457717,
+        0.1316736932714463
+      ],
+      "minimum_center_distance_m": 0.08611346597601265,
+      "area_ratio": 0.5913011287989277,
+      "edge_distance_m": 0.0012905193352292232
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900031,
+    "stream_seed": 6119,
+    "proposal_index": 31,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.00951909654930308,
+        -0.06199025627528898
+      ],
+      [
+        0.05643518177719792,
+        0.07014353808071677
+      ],
+      [
+        -0.020297232562276585,
+        0.03300759296364028
+      ]
+    ],
+    "yaw": [
+      0.3181745573182235,
+      -0.14430106240836524,
+      -0.30057855706696124
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "1ab343e419beabc84976cc26e333cc22ba2c34de55aef31c0e0e8777f9c0c501",
+    "rendering_seed": 1511900032,
+    "scenario_id": "1ab343e419beabc8_local_development",
+    "features": {
+      "distances_m": [
+        0.08524635962962471,
+        0.09560731967760884,
+        0.14767974282373592
+      ],
+      "minimum_center_distance_m": 0.08524635962962471,
+      "area_ratio": 0.35258666375232495,
+      "edge_distance_m": 0.07485646191928322
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900033,
+    "stream_seed": 6119,
+    "proposal_index": 33,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.06843952334009601,
+        0.12369350624520889
+      ],
+      [
+        -0.08307022172762765,
+        0.021406774582952703
+      ],
+      [
+        0.13791333994672403,
+        0.11250262057298141
+      ]
+    ],
+    "yaw": [
+      0.23184638829855464,
+      0.08255505172907962,
+      -0.21218017885720228
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "f58bc6f691ee5893af89c75ffe8a5cee6e54e4acb540c6e26e8248c5f22996aa",
+    "rendering_seed": 1511900034,
+    "scenario_id": "f58bc6f691ee5893_local_development",
+    "features": {
+      "distances_m": [
+        0.10332779301549667,
+        0.20665609139049812,
+        0.2390234040568434
+      ],
+      "minimum_center_distance_m": 0.10332779301549667,
+      "area_ratio": 0.37231009854338803,
+      "edge_distance_m": 0.007086660053275962
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900034,
+    "stream_seed": 6119,
+    "proposal_index": 34,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.14226135421492728,
+        0.055699471445477045
+      ],
+      [
+        -0.04915948431270506,
+        0.07043841360550596
+      ],
+      [
+        -0.016720748919858835,
+        -0.03645687708350111
+      ]
+    ],
+    "yaw": [
+      -0.30656802924152887,
+      -0.042403516193788515,
+      0.0389627161345964
+    ],
+    "colors_by_slot": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "d44f328793686b67a9ef643db60ceb5b01a36f6df4c6503077fa75ca60c0c3c4",
+    "rendering_seed": 1511900035,
+    "scenario_id": "d44f328793686b67_local_development",
+    "features": {
+      "distances_m": [
+        0.11170888382476307,
+        0.18376099066818904,
+        0.19198743146002703
+      ],
+      "minimum_center_distance_m": 0.11170888382476307,
+      "area_ratio": 0.5421682434104731,
+      "edge_distance_m": 0.002738645785072713
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900035,
+    "stream_seed": 6119,
+    "proposal_index": 35,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.05337269135821697,
+        -0.024909131575831675
+      ],
+      [
+        0.05706341691652117,
+        -0.03445843289463647
+      ],
+      [
+        -0.08268930616869266,
+        -0.1433560376343508
+      ]
+    ],
+    "yaw": [
+      -0.19980991105962098,
+      -0.09719203860082454,
+      -0.15164717100735878
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "blue",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "002458a48ecb76da1f86dd17afe81bc1edb0cfb56a4453d7f6971b55278d920a",
+    "rendering_seed": 1511900036,
+    "scenario_id": "002458a48ecb76da_local_development",
+    "features": {
+      "distances_m": [
+        0.11084819875192836,
+        0.12202103695175459,
+        0.17717085518724437
+      ],
+      "minimum_center_distance_m": 0.11084819875192836,
+      "area_ratio": 0.425644354123733,
+      "edge_distance_m": 0.0016439623656491764
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900038,
+    "stream_seed": 6119,
+    "proposal_index": 38,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.11470415181137536,
+        0.14312513442717137
+      ],
+      [
+        0.03708381007550543,
+        -0.009668058429396248
+      ],
+      [
+        -0.06874120111361028,
+        -0.07223960134514658
+      ]
+    ],
+    "yaw": [
+      -0.3242487916723439,
+      0.025677719597317183,
+      -0.08781697765840446
+    ],
+    "colors_by_slot": [
+      "blue",
+      "yellow",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "f77e96e363a16f979acd7ccd094990555b6d05cff4047a6b1687d991fd51f03e",
+    "rendering_seed": 1511900039,
+    "scenario_id": "f77e96e363a16f97_local_development",
+    "features": {
+      "distances_m": [
+        0.12293954195471062,
+        0.1713787537429815,
+        0.2829031051863038
+      ],
+      "minimum_center_distance_m": 0.12293954195471062,
+      "area_ratio": 0.14134609297977224,
+      "edge_distance_m": 0.0018748655728286212
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900041,
+    "stream_seed": 6119,
+    "proposal_index": 41,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.1174037493187604,
+        -0.004640599495546488
+      ],
+      [
+        -0.1211164733952575,
+        -0.11468466299073812
+      ],
+      [
+        -0.034996947907559695,
+        -0.04171004725991993
+      ]
+    ],
+    "yaw": [
+      -0.1809649139108404,
+      -0.20854377045723888,
+      0.2558744285936584
+    ],
+    "colors_by_slot": [
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "92d0b7bb32f5c9189fb055ba1238c23b18a031a5bb06a106337782a47fc8eb02",
+    "rendering_seed": 1511900042,
+    "scenario_id": "92d0b7bb32f5c918_local_development",
+    "features": {
+      "distances_m": [
+        0.0903605272028704,
+        0.11010667659411925,
+        0.11287987956800276
+      ],
+      "minimum_center_distance_m": 0.0903605272028704,
+      "area_ratio": 0.7225006951879339,
+      "edge_distance_m": 0.023883526604742494
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900042,
+    "stream_seed": 6119,
+    "proposal_index": 42,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.0025173424685616674,
+        0.10351059623963507
+      ],
+      [
+        0.0797655628525425,
+        0.12173363862843709
+      ],
+      [
+        -0.14469853693306378,
+        -0.14376860954863382
+      ]
+    ],
+    "yaw": [
+      -0.22057429597381054,
+      0.2644906097995715,
+      -0.24559128386329265
+    ],
+    "colors_by_slot": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "f770ad09ac341e95a5102024c37601b0b4c53cfb79869211b94b79d9f880e2e8",
+    "rendering_seed": 1511900043,
+    "scenario_id": "f770ad09ac341e95_local_development",
+    "features": {
+      "distances_m": [
+        0.0842766621431216,
+        0.2852411219909037,
+        0.3476716495195453
+      ],
+      "minimum_center_distance_m": 0.0842766621431216,
+      "area_ratio": 0.14689384033890146,
+      "edge_distance_m": 0.0003014630669362084
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900049,
+    "stream_seed": 6119,
+    "proposal_index": 49,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.04887824681195635,
+        0.10655852820094694
+      ],
+      [
+        -0.08523384771397965,
+        -0.12266259816245605
+      ],
+      [
+        0.010580335385624529,
+        -0.07817425914684681
+      ]
+    ],
+    "yaw": [
+      0.309620303606451,
+      0.23389701927201967,
+      0.322584897596661
+    ],
+    "colors_by_slot": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "87f05f6da4e42c7b077b883098ceade9a6454729ad2f0b2f436efdc09e4521ec",
+    "rendering_seed": 1511900050,
+    "scenario_id": "87f05f6da4e42c7b_local_development",
+    "features": {
+      "distances_m": [
+        0.10563886591312997,
+        0.1886608935124191,
+        0.26557179569645706
+      ],
+      "minimum_center_distance_m": 0.10563886591312997,
+      "area_ratio": 0.2268053079639038,
+      "edge_distance_m": 0.022337401837543944
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900053,
+    "stream_seed": 6119,
+    "proposal_index": 53,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.10424384429515812,
+        0.025757926245202872
+      ],
+      [
+        -0.14079250937200136,
+        -0.09384319759747449
+      ],
+      [
+        0.010196041370550468,
+        0.062241563262510874
+      ]
+    ],
+    "yaw": [
+      -0.17689896817722778,
+      0.2536927147163226,
+      0.10101847388459972
+    ],
+    "colors_by_slot": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "b700f057b3ff3234ee0d2746f0a405d7a4650b977345921f4b7ccd470e34fb39",
+    "rendering_seed": 1511900054,
+    "scenario_id": "b700f057b3ff3234_local_development",
+    "features": {
+      "distances_m": [
+        0.10087638477342716,
+        0.21716352140277834,
+        0.2726669093288159
+      ],
+      "minimum_center_distance_m": 0.10087638477342716,
+      "area_ratio": 0.27153717304195746,
+      "edge_distance_m": 0.0042074906279986335
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900061,
+    "stream_seed": 6119,
+    "proposal_index": 61,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.05428092247142871,
+        0.10196645515136371
+      ],
+      [
+        -0.005472341815221854,
+        -0.06835052256685543
+      ],
+      [
+        -0.11822287509842708,
+        -0.0148327514437393
+      ]
+    ],
+    "yaw": [
+      -0.014894537213821835,
+      -0.3075033243509293,
+      0.21860217180742758
+    ],
+    "colors_by_slot": [
+      "blue",
+      "yellow",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "d19da4e1254c232b00d8ea9fa52a5ea01cc5523043458950c4fc43ea621fbe0e",
+    "rendering_seed": 1511900062,
+    "scenario_id": "d19da4e1254c232b_local_development",
+    "features": {
+      "distances_m": [
+        0.12480718962316799,
+        0.18049466887412122,
+        0.20832574213780528
+      ],
+      "minimum_center_distance_m": 0.12480718962316799,
+      "area_ratio": 0.5161610689602036,
+      "edge_distance_m": 0.026777124901572913
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900064,
+    "stream_seed": 6119,
+    "proposal_index": 64,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.0018116021325902953,
+        0.06347019310154434
+      ],
+      [
+        0.09928854070336818,
+        0.04279287903982401
+      ],
+      [
+        -0.0794666306068528,
+        -0.03937061769329184
+      ]
+    ],
+    "yaw": [
+      0.044683387875487035,
+      0.15499144283590371,
+      0.3048378564085268
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "cc910304cd90297cc376692ac9c7fd3b1071cfb791fe798a759cd8869548b694",
+    "rendering_seed": 1511900065,
+    "scenario_id": "cc910304cd90297c_local_development",
+    "features": {
+      "distances_m": [
+        0.10319297552768901,
+        0.12886634864183052,
+        0.19673396113929895
+      ],
+      "minimum_center_distance_m": 0.10319297552768901,
+      "area_ratio": 0.31011885305774795,
+      "edge_distance_m": 0.04571145929663181
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900068,
+    "stream_seed": 6119,
+    "proposal_index": 68,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.03828933470457534,
+        0.06811571349262147
+      ],
+      [
+        0.03133484185918434,
+        -0.04886656012910712
+      ],
+      [
+        0.10566481409205,
+        0.038143967546281105
+      ]
+    ],
+    "yaw": [
+      -0.34216643343436753,
+      0.06038728259633824,
+      -0.020726182502999957
+    ],
+    "colors_by_slot": [
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "e73e68810e512f4c9fa8e04d77dcf279c215f698d882e05f16ed69ab72a333d4",
+    "rendering_seed": 1511900069,
+    "scenario_id": "e73e68810e512f4c_local_development",
+    "features": {
+      "distances_m": [
+        0.11443678035705164,
+        0.13613367806641588,
+        0.14704115924064565
+      ],
+      "minimum_center_distance_m": 0.11443678035705164,
+      "area_ratio": 0.6823576866362752,
+      "edge_distance_m": 0.03933518590794999
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900069,
+    "stream_seed": 6119,
+    "proposal_index": 69,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.088499926312927,
+        -0.03148055835790245
+      ],
+      [
+        -0.019477337234867997,
+        0.016830914646355943
+      ],
+      [
+        -0.003922041651917951,
+        -0.07356022679472475
+      ]
+    ],
+    "yaw": [
+      -0.19783391113497614,
+      -0.12817327114589627,
+      -0.32283116795432415
+    ],
+    "colors_by_slot": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "3a00895d82234fab830256039657e8ef33ec0e00b2af3eddf47de24b4c1a5a59",
+    "rendering_seed": 1511900070,
+    "scenario_id": "3a00895d82234fab_local_development",
+    "features": {
+      "distances_m": [
+        0.09171982158560057,
+        0.1015505719247692,
+        0.11829238296319491
+      ],
+      "minimum_center_distance_m": 0.09171982158560057,
+      "area_ratio": 0.6437956328648746,
+      "edge_distance_m": 0.056500073687072994
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900070,
+    "stream_seed": 6119,
+    "proposal_index": 70,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.1093110303464789,
+        0.014365003579866448
+      ],
+      [
+        0.01415647806793452,
+        -0.0009169257002203668
+      ],
+      [
+        -0.07433308730956341,
+        -0.1097900119319241
+      ]
+    ],
+    "yaw": [
+      -0.27706888171298655,
+      0.08782701526982867,
+      0.03050700613860491
+    ],
+    "colors_by_slot": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "33508c6ebf9a5a24baf8756b629b04b7b9f383149c06190ba3a6ebd4bb7c4b90",
+    "rendering_seed": 1511900071,
+    "scenario_id": "33508c6ebf9a5a24_local_development",
+    "features": {
+      "distances_m": [
+        0.12440965797149683,
+        0.1289880784252043,
+        0.14029879574078488
+      ],
+      "minimum_center_distance_m": 0.12440965797149683,
+      "area_ratio": 0.7516138135486277,
+      "edge_distance_m": 0.03520998806807589
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900074,
+    "stream_seed": 6119,
+    "proposal_index": 74,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.006357510198903321,
+        -0.10802777813475575
+      ],
+      [
+        0.09138683384138874,
+        -0.04714951811054255
+      ],
+      [
+        -0.10432682653554069,
+        -0.11786426101911568
+      ]
+    ],
+    "yaw": [
+      -0.011814766026049306,
+      0.0742266488973703,
+      -0.3005465974390302
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "b389023eb286a16fc14ffff6c13d1c40f1868f138acd45285609c93e0a81d5fe",
+    "rendering_seed": 1511900075,
+    "scenario_id": "b389023eb286a16f_local_development",
+    "features": {
+      "distances_m": [
+        0.10457604134157232,
+        0.11112055972626353,
+        0.20809712089013072
+      ],
+      "minimum_center_distance_m": 0.10457604134157232,
+      "area_ratio": 0.13628820045942108,
+      "edge_distance_m": 0.02713573898088431
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900075,
+    "stream_seed": 6119,
+    "proposal_index": 75,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.073244857282938,
+        0.045794465735733064
+      ],
+      [
+        0.028083167423697097,
+        -0.1321073995102497
+      ],
+      [
+        -0.0273222114538004,
+        -0.054619705327887125
+      ]
+    ],
+    "yaw": [
+      -0.3413652722560775,
+      0.25736524715808085,
+      -0.1099852859002704
+    ],
+    "colors_by_slot": [
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "0e24fa9240cea250a6d0147885eb2413b83f48a5c8644492bfad4c8ad38ff211",
+    "rendering_seed": 1511900076,
+    "scenario_id": "0e24fa9240cea250_local_development",
+    "features": {
+      "distances_m": [
+        0.0952580640064577,
+        0.14211523867866474,
+        0.1835446863544191
+      ],
+      "minimum_center_distance_m": 0.0952580640064577,
+      "area_ratio": 0.39645977831255286,
+      "edge_distance_m": 0.0128926004897503
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900076,
+    "stream_seed": 6119,
+    "proposal_index": 76,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.009214872757240783,
+        0.0013484352480509776
+      ],
+      [
+        0.09895040859119625,
+        0.056190180540516194
+      ],
+      [
+        -0.13547917180214722,
+        -0.13967005731977564
+      ]
+    ],
+    "yaw": [
+      -0.2706777882617209,
+      -0.32890383558683906,
+      0.2141807312125239
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "blue",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "327c36e505679530ff275e24b4fb2f3c7fcbf902b8e76359fd93c3549ff8c394",
+    "rendering_seed": 1511900077,
+    "scenario_id": "327c36e505679530_local_development",
+    "features": {
+      "distances_m": [
+        0.12127384349442451,
+        0.18928520401606602,
+        0.3054807046903113
+      ],
+      "minimum_center_distance_m": 0.12127384349442451,
+      "area_ratio": 0.08925083324836033,
+      "edge_distance_m": 0.005329942680224353
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900083,
+    "stream_seed": 6119,
+    "proposal_index": 83,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.01298581138397284,
+        -0.04196573432296166
+      ],
+      [
+        0.025322310919848934,
+        0.059664660520536955
+      ],
+      [
+        0.06767842849023759,
+        -0.06503971578505237
+      ]
+    ],
+    "yaw": [
+      0.01848012101421176,
+      0.33930284424874446,
+      0.2719437651096478
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "blue",
+      "red"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "67486482401e498502803f5f4292f920cc33f217e0a2d4344771dfa585603dfe",
+    "rendering_seed": 1511900084,
+    "scenario_id": "67486482401e4985_local_development",
+    "features": {
+      "distances_m": [
+        0.08389951260285762,
+        0.10861053996040163,
+        0.13170126106230956
+      ],
+      "minimum_center_distance_m": 0.08389951260285762,
+      "area_ratio": 0.523594299654897,
+      "edge_distance_m": 0.0773215715097624
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900086,
+    "stream_seed": 6119,
+    "proposal_index": 86,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        -0.08252248693608852,
+        -0.1364289405655754
+      ],
+      [
+        0.05761368682853518,
+        0.1334848186682002
+      ],
+      [
+        -0.04336829384415214,
+        0.031866864147814866
+      ]
+    ],
+    "yaw": [
+      0.061594507785923236,
+      0.1865009064254487,
+      -0.18738416267395186
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "e90ba1b176d0afda8f59ed42f7d9d5677e8117c49146a8956e8a92b3c2096167",
+    "rendering_seed": 1511900087,
+    "scenario_id": "e90ba1b176d0afda_local_development",
+    "features": {
+      "distances_m": [
+        0.14326049386165782,
+        0.17279041848669802,
+        0.30412429140254055
+      ],
+      "minimum_center_distance_m": 0.14326049386165782,
+      "area_ratio": 0.14072712387062059,
+      "edge_distance_m": 0.0085710594344246
+    },
+    "spatial_target_slot": null
+  },
+  {
+    "seed": 611900090,
+    "stream_seed": 6119,
+    "proposal_index": 90,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.11861353496395113,
+        0.008163810273656563
+      ],
+      [
+        -0.058041551631171945,
+        -0.06244229357545618
+      ],
+      [
+        -0.08022285332339132,
+        0.10897748516947528
+      ]
+    ],
+    "yaw": [
+      -0.12604330192478125,
+      0.07845550006203211,
+      -0.23663120149939995
+    ],
+    "colors_by_slot": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "84b597b4acea0649d8369df8d03673223c7e94b29a306d334b516e48f27fda9f",
+    "rendering_seed": 1511900091,
+    "scenario_id": "84b597b4acea0649_local_development",
+    "features": {
+      "distances_m": [
+        0.1728489244679368,
+        0.19024258598085267,
+        0.22293341237498393
+      ],
+      "minimum_center_distance_m": 0.1728489244679368,
+      "area_ratio": 0.6408200332371539,
+      "edge_distance_m": 0.026386465036048856
+    },
+    "spatial_target_slot": null
+  }
+]

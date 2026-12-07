@@ -1,0 +1,1 @@
+{"task": "RoboTwin", "mode": "normal", "seed": 30200000, "objects": [{"shape": "hexagon", "start": {"x": 0, "y": -145, "angle": 0}, "goal": {"x": 0, "y": 90, "angle": 0}}, {"shape": "square", "start": {"x": -146, "y": -120, "angle": 0}, "goal": {"x": -146, "y": 75, "angle": 0}}]}

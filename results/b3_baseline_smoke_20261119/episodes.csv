@@ -1,0 +1,4 @@
+﻿layout_index,geometry_id,seed,color,success,qualified_success,termination,outcome,control_steps,completion_steps,completion_seconds,max_lift_m,max_hold_streak,rejection_reasons,episode_directory
+0,211420f5771f148bfdde386188c1afc9ca54d6064a6afb307155c93a7bf1c214,611900004,red,True,True,success,success,70,70,3.5,0.060005996457337174,40,[],episodes/layout_000/red
+0,211420f5771f148bfdde386188c1afc9ca54d6064a6afb307155c93a7bf1c214,611900004,yellow,True,True,success,success,77,77,3.85,0.055898142886656066,40,[],episodes/layout_000/yellow
+0,211420f5771f148bfdde386188c1afc9ca54d6064a6afb307155c93a7bf1c214,611900004,blue,True,True,success,success,84,84,4.2,0.05436717630447696,40,[],episodes/layout_000/blue

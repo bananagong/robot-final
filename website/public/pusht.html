@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ACT‑PushT · ColorLift Studio</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="pusht-page">
+  <svg class="icon-library" aria-hidden="true"><defs>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+  </defs></svg>
+  <aside class="rail">
+    <a href="/" class="brand-mark" aria-label="ColorLift 首页"><svg><use href="#i-cube"/></svg></a>
+    <div class="rail-line"></div>
+    <a class="rail-item active" href="#pusht-workspace"><svg><use href="#i-grid"/></svg><span>工作台</span></a>
+    <a class="rail-item" href="#pusht-history"><svg><use href="#i-camera"/></svg><span>记录</span></a>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/">ColorLift<span>Studio</span></a>
+      <nav class="task-switch" aria-label="实验任务"><a href="/">B3 抓取</a><a href="/pusht.html" aria-current="page">ACT‑PushT</a><a href="/robotwin.html">泛化推动</a></nav>
+      <span class="engine-badge"><i></i><span id="pusht-service">正在连接模型</span></span>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div><h1>ACT‑PushT<span class="orange-dot">.</span></h1><p>用 Vision‑ACT v3 将 T 块推入目标轮廓。</p></div>
+      </section>
+      <div class="workspace-layout" id="pusht-workspace">
+        <section class="scene-panel" aria-labelledby="pusht-stage-title">
+          <div class="scene-toolbar">
+            <div class="scene-title"><span class="status-dot"></span><h2 id="pusht-stage-title">场景工作区</h2></div>
+            <span id="pusht-legend"><span class="pusht-legend block"></span> T 块 <span class="pusht-legend goal"></span> 目标</span>
+            <div class="view-tabs" id="pusht-view-tabs" role="group" aria-label="运行视图" hidden>
+              <button type="button" data-pusht-view="birdview" class="selected" aria-pressed="true">俯视</button>
+              <button type="button" data-pusht-view="world" aria-pressed="false">三维</button>
+            </div>
+          </div>
+          <canvas id="pusht-editor" width="680" height="430" role="img" aria-label="T 块和目标轮廓的俯视布局"></canvas>
+          <div class="scene-footer pusht-stage-actions">
+            <div><span id="pusht-summary" hidden></span><span id="pusht-status" role="status">等待模型服务</span></div>
+            <button class="stop-button" id="pusht-stop" hidden><span></span>停止运行</button>
+            <button class="button secondary" id="pusht-edit" hidden>编辑场景</button>
+          </div>
+          <div class="pusht-metrics" id="pusht-metrics" hidden>
+            <div>当前覆盖率<strong id="coverage">—</strong></div>
+            <div>最高覆盖率<strong id="peak">—</strong></div>
+            <div>当前倾角<strong id="tilt">—</strong></div>
+            <div>执行步数<strong id="steps">—</strong></div>
+          </div>
+          <div id="pusht-live-stage" hidden>
+            <div class="pusht-live-pane" id="pusht-birdview-pane"><img id="birdview" alt="MuJoCo 俯视相机" hidden><span id="pusht-camera-wait">等待俯视画面</span></div>
+            <div class="pusht-live-pane" id="pusht-world" aria-label="拖动旋转，滚轮缩放" hidden></div>
+          </div>
+        </section>
+        <aside class="control-panel pusht-controls" id="pusht-controls" aria-label="场景设置">
+          <div class="control-section">
+            <div class="section-heading"><h2>场景设置</h2></div>
+            <fieldset id="pusht-options">
+              <div class="pusht-mode">
+                <label><input type="radio" name="mode" value="random" checked> 随机场景</label>
+                <label><input type="radio" name="mode" value="manual"> 手动摆放</label>
+              </div>
+              <label for="pusht-seed">随机种子</label>
+              <div class="pusht-row">
+                <input id="pusht-seed" type="number" min="0" max="4294967295" step="1" value="30200000" required>
+                <button class="button secondary" id="pusht-random">随机生成</button>
+              </div>
+              <div id="pusht-manual" hidden>
+                <p>拖动 T 块和目标轮廓，或输入坐标。虚线框表示各自的中心可移动范围。</p>
+                <div class="pusht-fields">
+                  <label>T 块 X (mm)<input type="number" id="block-x" min="-160" max="10" step="any"></label>
+                  <label>T 块 Y (mm)<input type="number" id="block-y" min="-120" max="120" step="any"></label>
+                  <label>目标 X (mm)<input type="number" id="goal-x" min="-100" max="-40" step="any"></label>
+                  <label>目标 Y (mm)<input type="number" id="goal-y" min="-35" max="35" step="any"></label>
+                </div>
+                <label for="block-yaw">T 块朝向 <output id="angle-value"></output></label>
+                <input id="block-yaw" type="range" min="-180" max="180" step="any">
+              </div>
+            </fieldset>
+          </div>
+          <div class="run-section">
+            <button class="run-button" id="pusht-run" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span>运行推块</span></button>
+            <p class="run-note">最高覆盖率 ≥ 95%，且最大倾角 &lt; 0.2 rad 时成功</p>
+          </div>
+        </aside>
+      </div>
+      <section class="records-panel pusht-records" id="pusht-history">
+        <div class="records-heading"><h2>Push‑T 运行记录</h2></div>
+        <ol id="pusht-records"></ol>
+        <p id="pusht-empty">完成一次运行后，结果会显示在这里。</p>
+        <video id="pusht-replay" controls playsinline preload="metadata" aria-label="双相机录像" hidden></video>
+        <p id="pusht-replay-status" role="status"></p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/pusht.js"></script>
+</body>
+</html>

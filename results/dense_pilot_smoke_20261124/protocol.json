@@ -1,0 +1,50 @@
+{
+  "purpose": "development pilot, not final evaluation or training",
+  "smoke_subset": true,
+  "created_at": "2026-11-24T10:05:41.354554+00:00",
+  "seed": 2411,
+  "layouts": 3,
+  "planned_episodes": 2,
+  "group_center_distance_m": {
+    "close": [
+      0.054,
+      0.062
+    ],
+    "medium": [
+      0.07,
+      0.08
+    ],
+    "wide": [
+      0.1,
+      0.12
+    ]
+  },
+  "proposal_attempts": {
+    "close": 5,
+    "medium": 2,
+    "wide": 2
+  },
+  "colors_per_layout": [
+    "red",
+    "yellow",
+    "blue"
+  ],
+  "actors": [
+    "B3_frozen",
+    "state_expert"
+  ],
+  "expert": "simulator target position labels + original EventExecutor; privileged demo teacher only",
+  "B3": "original RGB/proprio/color input, no object truth supplied to controller",
+  "success": "original correct target lift>4cm, stable/contact/drift conditions for2s",
+  "frame_selection": "only successful contact-qualified expert episodes are demonstration candidates; keep all failures",
+  "limitation": "tiny pilot; estimate feasibility, do not claim generalization or improvement",
+  "checkpoint_sha256": "d34b91b8882a764d7556a6a28663b6fe3d5d2b8a94426dbffa798d41ba41704d",
+  "layouts_sha256": "9b522c37070e4a376efef20d8a035b38fd31f384b7fcc821a52f7e367797db0c",
+  "pilot_sha256": "35d6fe2e9b61d8940a28d16373870f23a3f92ed992c7569829f5ff3ec6988a6a",
+  "source_sha256": {
+    "colorlift/broad_act/runtime.py": "c694e45691f8ce52740f668b200f0d8535c3d6ffe332fc0b1c5ba4e37f18a520",
+    "colorlift/broad_v2/rollout.py": "06bf9b8bee775d01f2a3737fc49be64f363bc48fc55f7b71a86d8ce6efcda1da",
+    "colorlift/event_control.py": "9049c8b025df8bf7ca759beae2f01bb3c49804c811838145b2da4f0cc95e4eb4",
+    "colorlift/env.py": "2463ee252da3ceceedad01f99723bec7b79cbece70b47c8c9681c85db438c53f"
+  }
+}

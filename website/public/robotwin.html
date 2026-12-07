@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>泛化推动 · ColorLift Studio</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="pusht-page robotwin-page">
+  <svg class="icon-library" aria-hidden="true"><defs>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+  </defs></svg>
+  <aside class="rail">
+    <a href="/" class="brand-mark" aria-label="ColorLift 首页"><svg><use href="#i-cube"/></svg></a>
+    <div class="rail-line"></div>
+    <a class="rail-item active" href="#workspace"><svg><use href="#i-grid"/></svg><span>工作台</span></a>
+    <a class="rail-item" href="#history"><svg><use href="#i-camera"/></svg><span>记录</span></a>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/">ColorLift<span>Studio</span></a>
+      <nav class="task-switch" aria-label="实验任务"><a href="/">B3 抓取</a><a href="/pusht.html">ACT‑PushT</a><a href="/robotwin.html" aria-current="page">泛化推动</a></nav>
+      <span class="engine-badge"><i></i><span id="service">正在连接模型</span></span>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div><h1>泛化推动<span class="orange-dot">.</span></h1><p>在 RoboTwin 2.0 桌面上，将每件物块推入对应的目标轮廓。</p></div>
+      </section>
+      <div class="workspace-layout" id="workspace">
+        <section class="scene-panel" aria-labelledby="stage-title">
+          <div class="scene-toolbar"><div class="scene-title"><span class="status-dot"></span><h2 id="stage-title">场景工作区</h2></div><span id="legend">实心为物块 · 虚线为目标</span></div>
+          <svg id="board" viewBox="-290 -245 580 570" role="group" aria-label="俯视布局，拖动物块或目标"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#dce3d6" stroke-width=".8"/></pattern></defs><rect x="-250" y="-220" width="500" height="520" rx="4" fill="url(#grid)" stroke="#a6b59b"/><g id="pieces"></g></svg>
+          <div id="live" class="pusht-live-pane" hidden><span id="camera-state">正在等待 SAPIEN 相机画面…</span><img id="camera" alt="RoboTwin 全桌相机" hidden></div>
+          <div class="scene-footer pusht-stage-actions"><div id="status" role="status"></div><button id="stop" class="stop-button" hidden>停止运行</button><button id="edit" class="button secondary" hidden>编辑场景</button></div>
+          <div id="metrics" class="pusht-metrics" hidden></div>
+        </section>
+        <aside class="control-panel pusht-controls" id="controls">
+          <div class="control-section"><div class="section-heading"><h2>场景设置</h2></div>
+            <div class="pusht-mode"><label><input type="radio" name="mode" value="normal" checked> 普通摆放</label><label><input type="radio" name="mode" value="random"> 随机放置</label></div>
+            <div id="random-settings" hidden><label for="seed">布局种子</label><div class="pusht-row"><input id="seed" type="number" value="30200000" min="0" max="4294967295" step="1"><button id="shuffle" class="button secondary">换个种子</button></div></div>
+            <div class="section-heading"><h2>物块</h2><span id="count"></span></div>
+            <div id="palette"></div>
+          </div>
+          <div class="control-section" id="properties"><div class="section-heading"><h2>摆放位置</h2></div>
+            <div class="pusht-row"><select id="which" aria-label="选择物块"></select><select id="endpoint" aria-label="编辑位置"><option value="start">物块</option><option value="goal">目标轮廓</option></select></div>
+            <div class="pusht-fields"><label>X (mm)<input type="number" id="x" step="1"></label><label>Y (mm)<input type="number" id="y" step="1"></label></div>
+            <label for="angle">朝向 <output id="degrees"></output></label><input id="angle" type="range" min="-180" max="180" step="1">
+          </div>
+          <div class="run-section"><button id="run" class="run-button" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span>运行泛化推动</span></button><p id="availability" class="run-note" role="status"></p></div>
+        </aside>
+      </div>
+      <section class="records-panel pusht-records" id="history"><div class="records-heading"><h2>泛化推动运行记录</h2></div><ol id="records"></ol><p id="empty">运行后可查看逐件结果和录像。</p><video id="replay" controls playsinline hidden></video></section>
+    </main>
+  </div>
+  <script type="module" src="/robotwin.js"></script>
+</body>
+</html>

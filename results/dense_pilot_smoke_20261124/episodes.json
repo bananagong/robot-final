@@ -1,0 +1,34 @@
+[
+  {
+    "layout": 0,
+    "color": "red",
+    "actor": "B3_frozen",
+    "group": "close",
+    "geometry_id": "e20207522fabd82253cc3b5b696082cbd5b3f4f0cc4900163385275e1411445f",
+    "target_is_in_close_pair": true,
+    "target_nearest_center_m": 0.06082112571948162,
+    "success": true,
+    "contact_qualified": false,
+    "wrong_color": false,
+    "control_steps": 85,
+    "completion_steps": 85,
+    "demo_candidate": false,
+    "directory": "episodes/layout_000/red/B3_frozen"
+  },
+  {
+    "layout": 0,
+    "color": "red",
+    "actor": "state_expert",
+    "group": "close",
+    "geometry_id": "e20207522fabd82253cc3b5b696082cbd5b3f4f0cc4900163385275e1411445f",
+    "target_is_in_close_pair": true,
+    "target_nearest_center_m": 0.06082112571948162,
+    "success": true,
+    "contact_qualified": false,
+    "wrong_color": false,
+    "control_steps": 80,
+    "completion_steps": 80,
+    "demo_candidate": false,
+    "directory": "episodes/layout_000/red/state_expert"
+  }
+]

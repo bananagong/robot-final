@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "smoke_subset": true,
+  "actors": {
+    "B3_frozen": {
+      "attempts": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "close_pair_target_successes": 1,
+      "close_pair_target_attempts": 1,
+      "mean_completion_steps_success_only": 85.0,
+      "wrong_colors": 0
+    },
+    "state_expert": {
+      "attempts": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "close_pair_target_successes": 1,
+      "close_pair_target_attempts": 1,
+      "mean_completion_steps_success_only": 80.0,
+      "wrong_colors": 0
+    }
+  },
+  "demo_candidates": 0,
+  "wall_seconds": 44.181515853000064,
+  "output": "/mnt/e/大三上/机器学习/机器人项目/results/dense_pilot_smoke_20261124"
+}

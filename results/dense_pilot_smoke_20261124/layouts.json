@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 24110000,
+    "level": "pj7_dense_dev",
+    "suite": "pj7_dense_dev",
+    "category": "close",
+    "xy": [
+      [
+        -0.018221983265224652,
+        0.034969873161411785
+      ],
+      [
+        -0.030874265689834736,
+        -0.02452070662423908
+      ],
+      [
+        0.021866971088665893,
+        -0.10965919083005558
+      ]
+    ],
+    "yaw": [
+      -0.04686289384501591,
+      -0.023043061242563223,
+      0.14269522938601165
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "geometry_id": "e20207522fabd82253cc3b5b696082cbd5b3f4f0cc4900163385275e1411445f",
+    "scenario_id": "e20207522fabd822",
+    "rendering_seed": 24110001,
+    "color_assignment_index": 0,
+    "close_pair_slots": [
+      0,
+      1
+    ],
+    "pair_center_distance_m": 0.060821125719481624,
+    "minimum_footprint_gap_m": 0.01954729473407995
+  },
+  {
+    "seed": 24110001,
+    "level": "pj7_dense_dev",
+    "suite": "pj7_dense_dev",
+    "category": "medium",
+    "xy": [
+      [
+        -0.0155465999669335,
+        -0.0011513315209585474
+      ],
+      [
+        0.054002804093752604,
+        -0.018265894895613186
+      ],
+      [
+        -0.0893837613634308,
+        0.09485590069512784
+      ]
+    ],
+    "yaw": [
+      -0.07096386856179962,
+      -0.07346072331559303,
+      -0.08672212785556743
+    ],
+    "colors_by_slot": [
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "geometry_id": "827d401c4e20823abd184f931f12ce9f51acb3204667296b50fec20d1b3e8c45",
+    "scenario_id": "827d401c4e20823a",
+    "rendering_seed": 24110002,
+    "color_assignment_index": 0,
+    "close_pair_slots": [
+      0,
+      1
+    ],
+    "pair_center_distance_m": 0.07162421297788654,
+    "minimum_footprint_gap_m": 0.03056807055196089
+  },
+  {
+    "seed": 24110002,
+    "level": "pj7_dense_dev",
+    "suite": "pj7_dense_dev",
+    "category": "wide",
+    "xy": [
+      [
+        -0.07725499277516575,
+        0.016953203534930322
+      ],
+      [
+        0.03090317904530071,
+        -0.026175050957500307
+      ],
+      [
+        0.12236794907915971,
+        0.019205163672587316
+      ]
+    ],
+    "yaw": [
+      0.19152480099665498,
+      0.08254320441098445,
+      0.11505763780397965
+    ],
+    "colors_by_slot": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "geometry_id": "33e1d26037fdc301b5fc27273749f08534d71c8e72e154bb7720e3cbf3347fc7",
+    "scenario_id": "33e1d26037fdc301",
+    "rendering_seed": 24110003,
+    "color_assignment_index": 0,
+    "close_pair_slots": [
+      0,
+      1
+    ],
+    "pair_center_distance_m": 0.11643984054914111,
+    "minimum_footprint_gap_m": 0.05543024496043928
+  }
+]

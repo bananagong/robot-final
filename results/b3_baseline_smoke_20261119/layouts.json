@@ -1,0 +1,50 @@
+[
+  {
+    "seed": 611900004,
+    "stream_seed": 6119,
+    "proposal_index": 4,
+    "level": "local_development",
+    "suite": "local_development",
+    "category": "uniform",
+    "relation_subtype": null,
+    "xy": [
+      [
+        0.1263973981778669,
+        0.12981519171465508
+      ],
+      [
+        -0.09868893813324117,
+        -0.025157973713553383
+      ],
+      [
+        0.116054242722991,
+        -0.021521355591563
+      ]
+    ],
+    "yaw": [
+      0.11357674671751422,
+      0.17547117838337034,
+      0.020926899519688014
+    ],
+    "colors_by_slot": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "color_assignment_index": 0,
+    "geometry_id": "211420f5771f148bfdde386188c1afc9ca54d6064a6afb307155c93a7bf1c214",
+    "rendering_seed": 1511900005,
+    "scenario_id": "211420f5771f148b_local_development",
+    "features": {
+      "distances_m": [
+        0.15168958901431212,
+        0.21477397122467523,
+        0.27327740630501474
+      ],
+      "minimum_center_distance_m": 0.15168958901431212,
+      "area_ratio": 0.4346631277094847,
+      "edge_distance_m": 0.015184808285344908
+    },
+    "spatial_target_slot": null
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "method": "scripted state-based demonstrator; not ACT",
+  "seed": 10002,
+  "steps": 250,
+  "control_hz": 20,
+  "initial_cube_position": [
+    0.022786861570299938,
+    0.029226891713134195,
+    0.8307832769652135
+  ],
+  "final_cube_position": [
+    0.022768508821757634,
+    0.029699568935149603,
+    0.9797265505841918
+  ],
+  "height_gain_m": 0.1489432736189783,
+  "environment_success_at_end": true,
+  "longest_success_steps": 97,
+  "longest_success_seconds": 4.85,
+  "success_definition": "robosuite Lift: cube center z > table surface z + 0.04 m",
+  "privileged_expert_inputs": [
+    "cube_pos",
+    "robot0_eef_pos",
+    "robot0_eef_quat"
+  ],
+  "policy_training_performed": false,
+  "accepted_as_training_demo": true,
+  "acceptance_rule": "cube center > table surface + 0.10 m throughout final 20 control steps (1 second)",
+  "final_strict_hold_steps": 89
+}

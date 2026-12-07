@@ -1,0 +1,116 @@
+{
+  "evaluation_type": "local_development",
+  "planned_episodes": 90,
+  "complete": true,
+  "execution_errors": 0,
+  "not_completed": 0,
+  "elapsed_wall_seconds": 1492.634957794,
+  "overall": {
+    "completed_episodes": 90,
+    "successes": 90,
+    "success_rate": 1.0,
+    "qualified_successes": 90,
+    "termination_counts": {
+      "success": 90
+    },
+    "observed_outcome_counts": {
+      "success": 90
+    },
+    "success_completion_steps": {
+      "n": 90,
+      "mean": 76.33333333333333,
+      "median": 76.0,
+      "min": 69,
+      "max": 94
+    },
+    "success_simulated_seconds": {
+      "n": 90,
+      "mean": 3.816666666666667,
+      "median": 3.8,
+      "min": 3.45,
+      "max": 4.7
+    }
+  },
+  "by_color": {
+    "red": {
+      "completed_episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "qualified_successes": 30,
+      "termination_counts": {
+        "success": 30
+      },
+      "observed_outcome_counts": {
+        "success": 30
+      },
+      "success_completion_steps": {
+        "n": 30,
+        "mean": 76.5,
+        "median": 77.0,
+        "min": 69,
+        "max": 94
+      },
+      "success_simulated_seconds": {
+        "n": 30,
+        "mean": 3.825,
+        "median": 3.85,
+        "min": 3.45,
+        "max": 4.7
+      }
+    },
+    "yellow": {
+      "completed_episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "qualified_successes": 30,
+      "termination_counts": {
+        "success": 30
+      },
+      "observed_outcome_counts": {
+        "success": 30
+      },
+      "success_completion_steps": {
+        "n": 30,
+        "mean": 76.1,
+        "median": 75.0,
+        "min": 69,
+        "max": 94
+      },
+      "success_simulated_seconds": {
+        "n": 30,
+        "mean": 3.805,
+        "median": 3.75,
+        "min": 3.45,
+        "max": 4.7
+      }
+    },
+    "blue": {
+      "completed_episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "qualified_successes": 30,
+      "termination_counts": {
+        "success": 30
+      },
+      "observed_outcome_counts": {
+        "success": 30
+      },
+      "success_completion_steps": {
+        "n": 30,
+        "mean": 76.4,
+        "median": 76.0,
+        "min": 69,
+        "max": 92
+      },
+      "success_simulated_seconds": {
+        "n": 30,
+        "mean": 3.82,
+        "median": 3.8,
+        "min": 3.45,
+        "max": 4.6
+      }
+    }
+  },
+  "statistical_unit": "layout; three color episodes per layout are grouped",
+  "interpretation": "Partial results use completed episodes only. Do not report them as the planned full run."
+}

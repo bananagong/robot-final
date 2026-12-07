@@ -1,0 +1,8 @@
+Run complete: True
+Completed / planned: 90 / 90
+Success: 90/90 (100.00%)
+Mean completion steps (successful episodes only): 76.33333333333333
+Terminations: {'success': 90}
+Execution errors: 0
+This is a local development evaluation; historical training overlap is not verified.
+See protocol.json for the fixed task criterion and sampling rules.
