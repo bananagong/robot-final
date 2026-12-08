@@ -33,7 +33,7 @@
       <div class="workspace-layout" id="workspace">
         <section class="scene-panel" aria-labelledby="stage-title">
           <div class="scene-toolbar"><div class="scene-title"><span class="status-dot"></span><h2 id="stage-title">场景工作区</h2></div><span id="legend">实心为物块 · 虚线为目标</span></div>
-          <svg id="board" viewBox="-290 -245 580 570" role="group" aria-label="俯视布局，拖动物块或目标"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#dce3d6" stroke-width=".8"/></pattern></defs><rect x="-250" y="-220" width="500" height="520" rx="4" fill="url(#grid)" stroke="#a6b59b"/><g id="pieces"></g></svg>
+          <svg class="placement-board" id="board" role="group" aria-label="泛化推动俯视摆放桌面"></svg>
           <div id="live" class="pusht-live-pane" hidden><span id="camera-state">正在等待 SAPIEN 相机画面…</span><img id="camera" alt="RoboTwin 全桌相机" hidden></div>
           <div class="scene-footer pusht-stage-actions"><div id="status" role="status"></div><button id="stop" class="stop-button" hidden>停止运行</button><button id="edit" class="button secondary" hidden>编辑场景</button></div>
           <div id="metrics" class="pusht-metrics" hidden></div>
@@ -45,10 +45,10 @@
             <div class="section-heading"><h2>物块</h2><span id="count"></span></div>
             <div id="palette"></div>
           </div>
-          <div class="control-section" id="properties"><div class="section-heading"><h2>摆放位置</h2></div>
+          <div class="control-section" id="properties"><div class="section-heading"><h2>物体属性</h2><button type="button" class="text-button" id="remove-piece">移除物块</button></div>
             <div class="pusht-row"><select id="which" aria-label="选择物块"></select><select id="endpoint" aria-label="编辑位置"><option value="start">物块</option><option value="goal">目标轮廓</option></select></div>
-            <div class="pusht-fields"><label>X (mm)<input type="number" id="x" step="1"></label><label>Y (mm)<input type="number" id="y" step="1"></label></div>
-            <label for="angle">朝向 <output id="degrees"></output></label><input id="angle" type="range" min="-180" max="180" step="1">
+            <div class="position-fields"><label>X <input type="number" id="x" step="1"> mm</label><label>Y <input type="number" id="y" step="1"> mm</label></div>
+            <div class="rotation-label"><label for="angle">平面旋转</label><output id="degrees"></output></div><input id="angle" type="range" min="-180" max="180" step="1">
           </div>
           <div class="run-section"><button id="run" class="run-button" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span>运行泛化推动</span></button><p id="availability" class="run-note" role="status"></p></div>
         </aside>

@@ -1,0 +1,22 @@
+<!-- 有侧壁的收集箱。原点在内腔底面中心（= 桌面高度），侧壁向上 5cm。
+     碰撞体 group=0，纯显示 group=1；实际尺寸由 ContainerObject 在运行时覆盖。
+     结构必须与 robosuite 官方物体一致：worldbody 下两层 body，
+     外层 <body> 包着 <body name="object">，所有 geom 放在内层。 -->
+<mujoco model="container">
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="floor" type="box" size="0.072 0.072 0.002" pos="0 0 -0.003" group="0" density="1200" friction="0.9 0.05 0.001"/>
+        <geom name="floor_visual" type="box" size="0.072 0.072 0.002" pos="0 0 -0.003" group="1" contype="0" conaffinity="0" mass="0"/>
+        <geom name="wall_y_plus" type="box" size="0.072 0.006 0.025" pos="0 0.066 0.025" group="0" density="900" friction="0.9 0.05 0.001"/>
+        <geom name="wall_y_plus_visual" type="box" size="0.072 0.006 0.025" pos="0 0.066 0.025" group="1" contype="0" conaffinity="0" mass="0"/>
+        <geom name="wall_y_minus" type="box" size="0.072 0.006 0.025" pos="0 -0.066 0.025" group="0" density="900" friction="0.9 0.05 0.001"/>
+        <geom name="wall_y_minus_visual" type="box" size="0.072 0.006 0.025" pos="0 -0.066 0.025" group="1" contype="0" conaffinity="0" mass="0"/>
+        <geom name="wall_x_plus" type="box" size="0.006 0.060 0.025" pos="0.066 0 0.025" group="0" density="900" friction="0.9 0.05 0.001"/>
+        <geom name="wall_x_plus_visual" type="box" size="0.006 0.060 0.025" pos="0.066 0 0.025" group="1" contype="0" conaffinity="0" mass="0"/>
+        <geom name="wall_x_minus" type="box" size="0.006 0.060 0.025" pos="-0.066 0 0.025" group="0" density="900" friction="0.9 0.05 0.001"/>
+        <geom name="wall_x_minus_visual" type="box" size="0.006 0.060 0.025" pos="-0.066 0 0.025" group="1" contype="0" conaffinity="0" mass="0"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

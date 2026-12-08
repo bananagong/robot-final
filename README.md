@@ -2,7 +2,7 @@
 
 **PJ7 三任务工作台** · [在自己的电脑上运行 B3 抓取、ACT-PushT 和 RoboTwin 泛化推动](pj7/README.md) · [观看三物块成功录像](results/web_model_runs/rw-b50fe9ee87ba4774a47bbc824c315218/preview.mp4)
 
-工作台包含 B3 方向示范抓取、ACT-PushT 视觉推块和 RoboTwin 2.0 多形状泛化推动。三项任务共用网页入口，可连接同一台 GPU 服务器运行。
+工作台包含 B3 抓取入盒、ACT-PushT 视觉推块和 RoboTwin 2.0 多形状泛化推动。三项任务共用网页入口，可连接同一台 GPU 服务器运行。
 
 ## 泛化推动
 
@@ -22,6 +22,14 @@
 | 随机放置 | 六边形 91.6%、正方形 93.7%、梯形 95.7% | 95 | [三物块录像](results/web_model_runs/rw-b50fe9ee87ba4774a47bbc824c315218/preview.mp4) · [结果 JSON](results/web_model_runs/rw-b50fe9ee87ba4774a47bbc824c315218/result.json) |
 
 点录像链接即可查看文件，也可以用 GitHub 的 **Download raw file** 下载播放。要自己选形状运行，请按指南连接现有 GPU 服务，或在自己的 NVIDIA GPU 上安装后端。[三任务安装与运行指南](pj7/README.md) · [泛化策略与发布清单](pj7/generalized/)
+
+## B3 抓取入盒
+
+在网页首页选目标颜色，点击「运行抓取入盒」。4 厘米方块需要完整落在内宽 6.5 厘米的固定盒内，松爪后落底并稳定 1 秒。选择「L 型拐角示例」会把红块摆在两个相邻方块之间。控制器先挪开一个邻块，确认它停稳，再回来抓红块。服务状态和运行记录标明本局使用示范还是模型。
+
+两次网页示范均使用云端 RTX 3090。普通布局 161 步完成，L 型布局先移开蓝块，再将红块放入盒中，425 步完成。[普通布局录像](results/web_model_runs/ccea68432a0049db87e370a48f6b9679/front.mp4) · [L 型清障录像](results/web_model_runs/8188442e90f04851bd24dc941ffb9f55/front.mp4)
+
+入盒视觉模型在云端用 240 条训练示范和 60 条验证示范微调了 6,000 步。独立评测未达到上线条件，因此当前网页默认运行入盒示范控制器。示范控制器支持普通布局和 L 型布局清障，最新云端复测的黄色 L 型拐角场景已完成入盒并稳定 1 秒。
 
 ## B3 抓取项目
 
@@ -58,7 +66,9 @@ python scripts/run_b3.py --gpu 1 --color red
 
 统一工作台顶部可以切换「B3 抓取」「ACT‑PushT」和「泛化推动」。[网站源码](website/)
 
-- **B3 抓取**：B3 是原抓取项目的实验编号。网页固定运行「方向示范」，请求使用 `controller: "direction"`。旧 B3 策略、命令行和历史记录继续保留。
+云端已部署三个模型时，启动 GPU 实例，在 Windows 双击 [启动云端工作台.cmd](website/启动云端工作台.cmd)，粘贴控制台显示的当前公网 IP。三项模型服务就绪后，浏览器会自动打开。[启动说明](pj7/README.md)
+
+- **B3 抓取**：B3 是原抓取项目的实验编号。网页默认执行抓取入盒，使用 `ColorLiftPlace` 任务。旧 B3 策略、命令行和历史记录继续保留。
 - **ACT‑PushT**：支持种子复现、手动摆放 T 块和目标轮廓。运行后显示大幅俯视画面，可切换三维视图、停止运行、返回编辑并回看录像。
 - **泛化推动**支持在 RoboTwin 2.0 中摆放多种形状，逐个查看推动结果。[玩法和录像](#泛化推动)
 - **结果记录**包括 B3 基线、方向示范、ACT‑PushT 和泛化推动的回合数据与录像。[实验结果](results/)
@@ -91,7 +101,7 @@ python scripts/download_artifacts.py --profile complete --output ./b3_archive
 | `round1_results.tar.gz` | 首轮 B0–B4 共 26,880 次最终评测及原研究证据 |
 | `b3_selected_models_and_reports.tar.gz` | 八份可直接使用的 B3 权重、原配置/报告、369 个 B3 失败或接触不合格案例和离线视频索引 |
 
-下载清单：[`publication/release_manifest.json`](publication/release_manifest.json)。逐资产校验：[`publication/SHA256SUMS.txt`](publication/SHA256SUMS.txt)。完整数据保留原目录与 SHA256，没有去除失败案例或修改统计。
+下载清单：[`publication/release_manifest.json`](publication/release_manifest.json)。逐资产校验：[`publication/SHA256SUMS.txt`](publication/SHA256SUMS.txt)。完整数据保留原目录与 SHA256。
 
 ## 模型选择与结果范围
 

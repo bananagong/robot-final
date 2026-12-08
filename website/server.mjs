@@ -89,7 +89,7 @@ const server=http.createServer(async(req,res)=>{
       ]);
       const modelStatus=cloud ? {...localStatus,robotwin:cloudStatus || {
         ready:false,error:'云端泛化服务未连接，请检查 SSH 隧道和云端服务'}} : localStatus;
-      return json(res,200,{...CONFIG,mode:backend?'model':'demo',backendConfigured:Boolean(backend),robotwinCloudConfigured:Boolean(cloud),modelStatus,name:'ColorLift Studio'});
+      return json(res,200,{...CONFIG,mode:backend?'model':'demo',backendConfigured:Boolean(backend),robotwinCloudConfigured:Boolean(cloud),supportsPlaceRuns:true,modelStatus,name:'ColorLift Studio'});
     }
     if (req.method === 'POST' && url.pathname === '/api/pusht/scene') {
       if (!backend) return json(res, 503, {error: '请从模型网站启动 ACT-PushT'});
@@ -112,6 +112,10 @@ const server=http.createServer(async(req,res)=>{
         return await proxy(req, res, '/runs', 'POST', request);
       }
       const scene=validateScene(request);
+      if(request.task==='ColorLiftPlace'){
+        if(!backend)return json(res,503,{error:'请连接云端抓取服务'});
+        return await proxy(req,res,'/runs','POST',{...scene,task:'ColorLiftPlace'});
+      }
       const controller=request.controller ?? 'b3';
       if(!['b3','direction'].includes(controller))return json(res,400,{error:'控制器无效'});
       if(backend)return await proxy(req,res,'/runs','POST',{...scene,controller,layout:toRobosuiteLayout(scene,Date.now()%2000000000)});

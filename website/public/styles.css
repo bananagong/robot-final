@@ -76,3 +76,43 @@
 .robotwin-page #history pre{max-height:210px;overflow:auto}
 .robotwin-page #availability{overflow-wrap:anywhere}
 @media(max-width:680px){.topbar{flex-wrap:wrap;height:auto;min-height:70px;padding-block:8px;gap:6px}.topbar .task-switch{order:3;justify-content:center;width:100%}.topbar .task-switch a{flex:1;text-align:center}.robotwin-page #board{min-height:320px;max-height:48vh}.robotwin-page #controls{display:flex;flex-direction:column}}
+
+/* Use the Lift editor's table surface, type scale and property controls. */
+.pusht-page .placement-board#pusht-editor,.robotwin-page .placement-board#board {
+  display:block;width:100%;height:clamp(390px,55vh,610px);max-height:none;min-height:0;
+  margin:0;flex:1 1 auto;background:#f0f2eb;touch-action:none;user-select:none;stroke:none;
+}
+.pusht-page .board-axis,.robotwin-page #board .board-axis text {
+  font-family:var(--mono);font-size:inherit;font-weight:400;fill:#748069;stroke:none;
+}
+.pusht-page .solid-piece {filter:drop-shadow(0 3px 3px #26341c25)}
+.pusht-page [data-piece]{cursor:grab}
+.pusht-page [data-piece]:active{cursor:grabbing}
+.pusht-page .scene-title h2{font:inherit;margin:0}
+.pusht-page .pusht-mode {
+  display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;
+  background:#f7f8f3;border:1px solid var(--line);border-radius:7px;
+}
+.pusht-page .pusht-mode label {
+  position:relative;text-align:center;font:inherit;font-size:12px;padding:5px 0;color:#76816c;cursor:pointer;
+}
+.pusht-page .pusht-mode label:has(:checked){color:var(--ink);background:#fff;border-radius:5px;box-shadow:0 1px 4px #293a2020}
+.pusht-page .pusht-mode input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.pusht-page .pusht-mode label:focus-within{outline:2px solid var(--orange)}
+.pusht-page .push-palette{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.pusht-page .push-palette button,.robotwin-page .shape-grid button {font-family:inherit;background:#fcfcf9}
+.robotwin-page .shape-grid button[aria-pressed=true] {background:#fcfcf9;border-color:#e6e9e0;color:#5f7058}
+.pusht-page .push-palette button.active,.robotwin-page .shape-grid button.active {background:#fff8f2;border-color:#e8a989;color:var(--ink)}
+.pusht-page .push-palette svg {width:32px;height:32px}
+.pusht-page .position-fields input[type=number]{padding:0;border:0;border-radius:0;background:transparent;font:11px var(--mono)}
+.pusht-page .rotation-label output,.pusht-page #count{font:11px var(--mono)}
+.pusht-page input[type=range]{accent-color:var(--orange);cursor:pointer}
+.pusht-page select{min-width:0;font-family:inherit}
+.pusht-page #pusht-manual{padding-top:12px;border-top:1px solid var(--line)}
+.pusht-page #active-name{color:var(--muted);font-size:11px}
+.robotwin-page .shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.robotwin-page .shape-grid button{padding:7px 2px}
+.robotwin-page #properties .position-fields{margin-top:10px}
+@media(max-width:760px){
+  .pusht-page .placement-board#pusht-editor,.robotwin-page .placement-board#board{height:clamp(300px,90vw,440px);flex:none}
+}

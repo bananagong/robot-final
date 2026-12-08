@@ -15,3 +15,5 @@ include = ["catlab_assets*", "lift_act*", "colorlift*"]
 [tool.setuptools.package-data]
 catlab_assets = ["assets/objects/*.xml"]
 lift_act = ["protocol.json"]
+
+colorlift_place = ["assets/*.xml"]

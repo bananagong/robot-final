@@ -3,6 +3,8 @@ import * as THREE from '/vendor/three.module.js';
 // A lightweight, articulated preview, with the same metric coordinates as the
 // editor. It is not a MuJoCo simulation. Live robosuite camera frames can replace
 // this canvas when a policy backend is connected.
+import { CONTAINER } from './geometry.js';
+
 export function createWorld(container, { pushT = false } = {}) {
   const scene=new THREE.Scene();scene.background=new THREE.Color('#eff2eb');
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
@@ -79,6 +81,22 @@ export function createWorld(container, { pushT = false } = {}) {
   const cubeMeshes=new Map(),cubeMaterials={red:material('#df4439',.5,0),yellow:material('#eec134',.5,0),blue:material('#3274ce',.5,0)};
   const cubeEdges=new THREE.EdgesGeometry(new THREE.BoxGeometry(.04,.04,.04));
   const targetRing=new THREE.Mesh(new THREE.RingGeometry(.031,.0335,64),new THREE.MeshBasicMaterial({color:0x81976b,side:THREE.DoubleSide,transparent:true,opacity:.7}));targetRing.rotation.x=-Math.PI/2;targetRing.position.y=.809;scene.add(targetRing);
+  // 有侧壁的容器（Place 任务）。固定在桌面上，前端只负责显示，不参与策略输入。
+  const containerGroup=new THREE.Group();containerGroup.visible=false;scene.add(containerGroup);
+  const containerMat=material('#38485c',.62,.12);
+  const containerWallH=CONTAINER.wallHeight, containerInner=CONTAINER.innerHalf, containerWall=CONTAINER.wall;
+  const containerFloor=box((containerInner+containerWall)*2,.004,(containerInner+containerWall)*2,containerMat,0,.802,0,containerGroup);
+  const containerRim=new THREE.EdgesGeometry(new THREE.BoxGeometry((containerInner+containerWall)*2,containerWallH,(containerInner+containerWall)*2));
+  const containerRimLine=new THREE.LineSegments(containerRim,new THREE.LineBasicMaterial({color:0x8ea3b8}));
+  containerRimLine.position.y=.802+containerWallH/2;containerGroup.add(containerRimLine);
+  // 四壁用薄板拼出来，避免只画一个实心方块看不出"箱子"
+  const wallThickness=containerWall, inner=containerInner;
+  for(const [dx,dz,w,d] of [[0,inner+wallThickness/2,2*(inner+wallThickness),wallThickness],
+                              [0,-(inner+wallThickness/2),2*(inner+wallThickness),wallThickness],
+                              [inner+wallThickness/2,0,wallThickness,2*inner],
+                              [-(inner+wallThickness/2),0,wallThickness,2*inner]]){
+    box(w,containerWallH,d,containerMat,dx,.802+containerWallH/2,dz,containerGroup);
+  }
   let blockMesh, goalMesh;
   if (pushT) {
     outline.visible = targetRing.visible = false;
@@ -102,11 +120,28 @@ export function createWorld(container, { pushT = false } = {}) {
     }
   }
   let chosen='red';
+  const containerState={center:CONTAINER.center,visible:false,placed:false};
+  function setContainer(center,visible=true){
+    if(Array.isArray(center)&&center.length===2){containerState.center=[Number(center[0]),Number(center[1])];}
+    containerState.visible=visible;
+    containerGroup.position.set(containerState.center[0],0,-containerState.center[1]);
+    containerGroup.visible=visible;
+    containerMat.color.set(containerState.placed?'#3d7f5e':'#38485c');
+    containerRimLine.material.color.set(containerState.placed?0x3ecf8e:0x8ea3b8);
+  }
+  function setPlaced(placed){
+    containerState.placed=Boolean(placed);
+    containerMat.color.set(containerState.placed?'#3d7f5e':'#38485c');
+    containerRimLine.material.color.set(containerState.placed?0x3ecf8e:0x8ea3b8);
+    containerRimLine.material.transparent=containerState.placed;
+    containerRimLine.material.opacity=containerState.placed?1:.7;
+  }
   function setScene(cubes,targetColor){chosen=targetColor;syncCubes(cubes);const cube=cubes.find(c=>c.color===targetColor);targetRing.visible=Boolean(cube);if(cube)targetRing.position.set(cube.x,.809,-cube.y);desiredEEF.set(-.25,1.12,0);currentEEF.copy(desiredEEF);currentGap=desiredGap=.08;poseRobot();}
   function applyFrame(frame){
     if(frame.eef)desiredEEF.set(frame.eef.x,frame.eef.z,-frame.eef.y);
     if(Number.isFinite(frame.gripper))desiredGap=frame.gripper;
     if(frame.cubes)syncCubes(frame.cubes);
+    if(typeof frame.place_success==='boolean')setPlaced(frame.place_success);
     if (pushT && frame.block && frame.goal) {
       const {block, goal} = frame;
       blockMesh.visible = goalMesh.visible = true;
@@ -149,5 +184,5 @@ export function createWorld(container, { pushT = false } = {}) {
   function animate(time){requestAnimationFrame(animate);if(!active)return;const dt=Math.min(.1,(time-last)/1000);last=time;currentEEF.lerp(desiredEEF,1-Math.exp(-25*dt));currentGap=THREE.MathUtils.lerp(currentGap,desiredGap,1-Math.exp(-25*dt));poseRobot();renderer.render(scene,camera);}
   requestAnimationFrame(animate);
   function setCamera(name){target.set(-.08,.88,0);orbit=name==='top'?{yaw:0,pitch:.08,radius:1.8}:name==='front'?{yaw:0,pitch:1.25,radius:1.8}:{yaw:-.7,pitch:1.02,radius:1.72};positionCamera();}
-  return{setScene,applyFrame,resize,setCamera,setActive(value){active=value;last=performance.now();},renderer,scene};
+  return{setScene,applyFrame,resize,setCamera,setContainer,setPlaced,setActive(value){active=value;last=performance.now();},renderer,scene};
 }

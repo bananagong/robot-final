@@ -92,7 +92,7 @@ class Run:
         self.id = id_prefix + uuid.uuid4().hex
         self.scene = scene
         self.controller = controller
-        self.source = "expert" if controller == "direction" else "model"
+        self.source = "expert" if controller in ("direction","place-expert") else "model"
         self.cancel = threading.Event()
         self.condition = threading.Condition()
         self.sequence = 0
@@ -127,6 +127,8 @@ class Service:
         self.error = None
         self.stopping = threading.Event()
         self.identity = {}
+        self.place_policy = None
+        self.place_enabled = False
         self.pusht = None
         self.robotwin = RoboTwin(args)
         self.bridge_sha256 = sha(Path(__file__))
@@ -161,7 +163,8 @@ class Service:
                     "controllers": [], "robotwin": robotwin}
         return {"status": "ready" if self.ready else "error" if self.error else "loading", "ready": self.ready,
                 "error": self.error, "busy": self.active is not None, "model": "B3 frozen seed44",
-                "source": "model", "controllers": ["b3", "direction"], "pusht": self.pusht_health(),
+                "source": "model", "controllers": ["b3", "direction"], "place": {"ready": self.ready and self.place_enabled,
+                "controller": "model" if self.place_policy else "expert"}, "pusht": self.pusht_health(),
                 "robotwin": {**self.robotwin.status, "busy": self.active is not None}, **self.identity}
 
     def pusht_health(self):
@@ -190,6 +193,10 @@ class Service:
             status = self.pusht_health()
             if not status["ready"]:
                 raise RuntimeError(status["error"])
+        elif scene.get("task") == "ColorLiftPlace":
+            if not self.place_enabled:
+                raise RuntimeError("抓取入盒未部署")
+            controller = "place-model" if self.place_policy else "place-expert"
         else:
             controller = self.normalize_controller(controller)
         with self.lock:
@@ -241,6 +248,21 @@ class Service:
                              "source_sha256":{name:sha(args.repo/name) for name in
                                ("colorlift/broad_act/runtime.py","colorlift/broad_act/model.py","colorlift/conditional.py",
                                 "colorlift/event_control.py","colorlift/env.py","colorlift/broad_v2/validity.py")}}
+            from colorlift_place.web import web_run
+            self.place_enabled = True
+            qualified = os.environ.get("PJ7_PLACE_CHECKPOINT")
+            if qualified:
+                from colorlift_place.evaluate import VisualPolicy
+                report = Path(os.environ["PJ7_PLACE_EVALUATION"])
+                assessment = json.loads(report.read_text(encoding="utf-8"))
+                counts = assessment.get("successes", {})
+                if (assessment.get("sha256") == sha(Path(qualified))
+                        and assessment.get("attempts_per_kind") == 30
+                        and assessment.get("wrong_color_in_box") == 0
+                        and all(counts.get(kind, 0) >= 27 for kind in ("separate","adjacent","endpoint","corner"))):
+                    self.place_policy = VisualPolicy(Path(qualified))
+                else:
+                    print("入盒模型未通过闭环验收，使用入盒示范。", flush=True)
             self.ready = True
             print("B3 model and robosuite ready", flush=True)
             self.robotwin.probe()
@@ -250,6 +272,12 @@ class Service:
                 except queue.Empty:
                     continue
                 try:
+                    if run.scene["task"] == "ColorLiftPlace":
+                        result = web_run(run,self.args.output,self.place_policy)
+                        with self.lock:
+                            self.active = None
+                            run.finish(result)
+                        continue
                     if run.scene["task"] in ("PushT", "RoboTwin"):
                         if run.scene["task"] == "RoboTwin":
                             result = self.robotwin.rollout(run, self.args.output)
@@ -492,6 +520,9 @@ class Handler(BaseHTTPRequestHandler):
             result_path = directory / "result.json"
             if action in ("video", "result") and result_path.is_file():
                 result = json.loads(result_path.read_text(encoding="utf-8"))
+                if result.get("task") in ("ColorLift","ColorLiftPlace") or (directory / "front.mp4").is_file():
+                    if action == "result": return self.respond(200,result)
+                    if (directory / "front.mp4").is_file(): return self.send_video(directory / "front.mp4")
                 if result.get("task") in ("PushT", "RoboTwin"):
                     if action == "result":
                         return self.respond(200, result)
@@ -597,6 +628,11 @@ class Handler(BaseHTTPRequestHandler):
                 if value.get("task") == "PushT":
                     run = service.submit(validate_pusht(value), "pusht")
                     return self.respond(201, {"id": run.id, "task": "PushT", "source": run.source})
+                if value.get("task") == "ColorLiftPlace":
+                    scene = validate_scene(value,allow_touching=True)
+                    scene["task"] = "ColorLiftPlace"
+                    run = service.submit(scene)
+                    return self.respond(201,dict(id=run.id,source=run.source,controller=run.controller))
                 controller=service.normalize_controller(value.get("controller","b3"))
                 scene=validate_scene(value,allow_touching=controller=="direction")
                 run=service.submit(scene,controller)

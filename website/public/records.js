@@ -6,9 +6,9 @@ export const STATUS_LABELS={running:'运行中',completed:'已完成',cancelled:
 const sourceOf=value=>['model','expert'].includes(value)?value:'demo';
 export function createRecord(scene,source,now=new Date().toISOString()){
   return {id:crypto.randomUUID(),run_id:null,source:sourceOf(source),started_at:now,ended_at:null,
-    status:'running',success:null,message:'',scene:validateScene(scene),control_steps:0,hz:null,
+    status:'running',success:null,message:'',scene:validateScene(scene,{withContainer:scene.task==="ColorLiftPlace"}),control_steps:0,hz:null,
     lift_m:null,max_lift_m:null,hold_seconds:null,max_hold_seconds:null,completion_steps:null,completion_seconds:null,
-    phases:[],wall_seconds:null};
+    place_seconds:null,max_place_seconds:null,place_success:null,phases:[],wall_seconds:null};
 }
 export function recordFrame(record,frame){
   const finite=value=>typeof value==='number'&&Number.isFinite(value);
@@ -16,11 +16,14 @@ export function recordFrame(record,frame){
   if(finite(frame.hz)&&frame.hz>0)record.hz=frame.hz;
   if(finite(frame.lift_m)){record.lift_m=frame.lift_m;record.max_lift_m=Math.max(record.max_lift_m??frame.lift_m,frame.lift_m);}
   if(finite(frame.hold_seconds)&&frame.hold_seconds>=0){record.hold_seconds=frame.hold_seconds;record.max_hold_seconds=Math.max(record.max_hold_seconds??0,frame.hold_seconds);}
-  if(['approach','align','close','lift','hold'].includes(frame.phase)&&record.phases.at(-1)?.phase!==frame.phase)
+  if(finite(frame.place_seconds)&&frame.place_seconds>=0){record.place_seconds=frame.place_seconds;record.max_place_seconds=Math.max(record.max_place_seconds??0,frame.place_seconds);}
+  if(typeof frame.place_success==='boolean')record.place_success=frame.place_success;
+  if(['approach','align','close','lift','hold','lift_hold','place'].includes(frame.phase)&&record.phases.at(-1)?.phase!==frame.phase)
     record.phases.push({phase:frame.phase,step:record.control_steps});
 }
 export function finishRecord(record,result,now=new Date().toISOString()){
   record.status=['completed','cancelled','failed','error','interrupted'].includes(result.status)?result.status:'error';
+  if(result.moved_color)record.moved_color=result.moved_color;
   record.ended_at=now;record.message=typeof result.message==='string'?result.message.slice(0,500):'';
   if(typeof result.checkpoint_sha256==='string')record.checkpoint_sha256=result.checkpoint_sha256;
   if(typeof result.termination==='string')record.termination=result.termination;
@@ -42,7 +45,7 @@ export function loadRecords(raw){
     return values.slice(0,RECORD_LIMIT).flatMap(value=>{
       try{
         if(!value||typeof value.id!=='string'||!Number.isFinite(Date.parse(value.started_at)))return [];
-        const record={...value,scene:validateScene(value.scene),source:sourceOf(value.source)};
+        const record={...value,scene:validateScene(value.scene,{withContainer:value.scene?.task==='ColorLiftPlace'}),source:sourceOf(value.source)};
         if(record.status==='running')finishRecord(record,{status:'interrupted',message:'页面刷新或关闭，未收到最终结果；后端是否停止需另行确认'});
         if(record.source==='demo')record.success=null;
         return [record];

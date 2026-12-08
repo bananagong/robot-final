@@ -1,9 +1,10 @@
+import {placementBoard} from './placement-board.js';
 import {shapes, unseen, place, validate} from './robotwin-layout.js';
 
 const $=id=>document.getElementById(id);
 const palette=['#b85d30','#497c67','#526eb0'];
 const storage='colorlift.robotwin.records.v1';
-let scene=place(['T'],'normal',30200000), selected='T', endpoint='start', drag=null;
+let scene=place(['T'],'normal',30200000), selected='T', endpoint='start', pending=null;
 let view='editor', health={}, stream=null, runId=null, busySubmitting=false;
 let records=[];
 try { records=JSON.parse(localStorage.getItem(storage)) || []; } catch {}
@@ -15,23 +16,42 @@ function svg(tag,attrs) {
   for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
   return el;
 }
-function paint() {
-  const layer=$('pieces'); layer.replaceChildren();
-  for (const kind of ['goal','start']) scene.objects.forEach((o,i)=>{
-    const p=o[kind], color=palette[i];
-    const group=svg('g',{transform:`translate(${p.x} ${-p.y})`,'data-shape':o.shape,'data-kind':kind});
-    const path=svg('polygon',{points:shapes.get(o.shape)[1].map(([x,y])=>[x,-y].join(',')).join(' '),
-      transform:`rotate(${-p.angle})`,stroke:color,'stroke-width':selected===o.shape&&endpoint===kind?3:1.7,
-      fill:color,'fill-opacity':kind==='goal'?0.075:0.85,'stroke-dasharray':kind==='goal'?'6 4':'none'});
-    const label=svg('text',{'text-anchor':'middle',y:4,fill:kind==='goal'?color:'#fff','pointer-events':'none'});
-    // Anchor the number inside a solid part even on T and L shapes.
-    const anchor=o.shape==='L'?[-35,0]:o.shape==='triangle'?[-8,-8]:[0,0];
-    const a=p.angle*Math.PI/180;
-    label.setAttribute('x',anchor[0]*Math.cos(a)-anchor[1]*Math.sin(a));
-    label.setAttribute('y',4-anchor[0]*Math.sin(a)-anchor[1]*Math.cos(a));
-    label.textContent=i+1;
-    group.append(path,label); layer.append(group);
+const renderBoard=placementBoard($('board'),[-250,-300,250,220],{
+  editable:()=>scene.mode==='normal' && view==='editor' && !busySubmitting,
+  place(at){
+    if(!pending)return false;
+    try {
+      const keys=scene.objects.map(o=>o.shape);
+      const next=keys.includes(pending)?structuredClone(scene):place([...keys,pending],'normal',scene.seed,scene.objects);
+      const added=next.objects.find(o=>o.shape===pending);
+      added.start={...added.start,...at};
+      validate(next);
+      scene=next;selected=pending;endpoint='start';pending=null;
+      notice('已放置'+name(selected));
+    } catch(error){ notice(error.message+'，请选择其他位置'); }
+    options();return true;
+  },
+  select(id){
+    [selected,endpoint]=id.split(':');options();return item()[endpoint];
+  },
+  move(id,pose){
+    item()[endpoint]=pose;
+    for(const key of ['x','y','angle']) $(key).value=pose[key];
+    $('degrees').textContent=pose.angle+'°';
+    paint();
+  },
+  finish(id,old,cancelled){
+    const next=item()[endpoint];item()[endpoint]=old;
+    if(cancelled)options();else setPose(next);
+  }
+});
+function paint(){
+  const pieces=[];
+  for(const kind of ['goal','start'])scene.objects.forEach((obj,i)=>{
+    pieces.push({...obj[kind],id:obj.shape+':'+kind,points:shapes.get(obj.shape)[1],
+                color:palette[i],goal:kind==='goal',rotatable:true});
   });
+  renderBoard(pieces,selected+':'+endpoint,scene.mode==='normal'&&!pending);
 }
 function options() {
   const fixed=scene.mode==='random';
@@ -47,7 +67,10 @@ function options() {
   }
   for (const b of $('palette').querySelectorAll('button')) {
     const on=scene.objects.some(o=>o.shape===b.dataset.shape);
-    b.setAttribute('aria-pressed',String(on)); b.disabled=!on&&scene.objects.length>=3;
+    b.classList.toggle('active',pending===b.dataset.shape||(!pending&&on&&selected===b.dataset.shape));
+    b.classList.toggle('placed',on);
+    b.querySelector('.palette-state').textContent=on?'已放置':'点击放置';
+    b.setAttribute('aria-pressed',String(on||pending===b.dataset.shape)); b.disabled=!on&&scene.objects.length>=3;
   }
   paint(); availability();
 }
@@ -57,7 +80,7 @@ function availability() {
     validate(scene);
     if (scene.mode==='random' && $('seed').valueAsNumber!==scene.seed) throw Error('请输入有效种子');
   } catch(e) { error=e.message; }
-  const reason=error || (!health.ready && (health.error||'正在连接模型服务')) || (health.busy && 'GPU 正在执行另一局');
+  const reason=(pending?'请点击桌面完成摆放，或按 Esc 取消':'') || error || (!health.ready && (health.error||'正在连接模型服务')) || (health.busy && 'GPU 正在执行另一局');
   $('run').disabled=Boolean(reason)||busySubmitting||view!=='editor';
   $('availability').textContent=reason || '由规划器选择顺序，全部到位后完成。';
   $('service').textContent=health.ready?(health.busy?'GPU 使用中':'RoboTwin 就绪'):'模型未就绪';
@@ -82,11 +105,22 @@ for (const held of [false,true]) {
   const grid=document.createElement('div'); grid.className='shape-grid'; $('palette').append(title,grid);
   for (const [key,[label,points]] of shapes) {
     if (unseen.has(key)!==held) continue;
-    const b=document.createElement('button'); b.type='button'; b.dataset.shape=key;
+    const b=document.createElement('button'); b.type='button'; b.className='palette-card'; b.dataset.shape=key;
     const icon=svg('svg',{viewBox:'-100 -100 200 200','aria-hidden':'true'});
     icon.append(svg('polygon',{points:points.map(([x,y])=>[x,-y].join(',')).join(' '),fill:'currentColor'}));
-    b.append(icon,label); grid.append(b);
+    const title=document.createElement('strong'); title.textContent=label;
+    const state=document.createElement('span'); state.className='palette-state';
+    b.append(icon,title,state); grid.append(b);
     b.onclick=()=>{
+      if(scene.mode==='normal'){
+        if(scene.objects.some(o=>o.shape===key)){
+          pending=null;selected=key;endpoint='start';
+          notice('已选中'+label+'，拖动可重新摆放');options();return;
+        }
+        pending=key;
+        notice('点击桌面放置'+label+'，Esc 取消');
+        options();return;
+      }
       let keys=scene.objects.map(o=>o.shape);
       if (keys.includes(key)) keys=keys.filter(k=>k!==key);
       else {keys.push(key);selected=key;}
@@ -95,13 +129,13 @@ for (const held of [false,true]) {
   }
 }
 document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>{
-  $('seed').value=scene.seed;
+  pending=null; $('seed').value=scene.seed;
   layout(scene.objects.map(o=>o.shape),r.value,scene.seed,[]);
 });
 $('seed').oninput=()=>layout(scene.objects.map(o=>o.shape),'random',$('seed').valueAsNumber,[]);
 $('shuffle').onclick=()=>{ $('seed').value=crypto.getRandomValues(new Uint32Array(1))[0]; $('seed').oninput(); };
-$('which').onchange=()=>{selected=$('which').value;options();};
-$('endpoint').onchange=()=>{endpoint=$('endpoint').value;options();};
+$('which').onchange=()=>{pending=null;selected=$('which').value;options();};
+$('endpoint').onchange=()=>{pending=null;endpoint=$('endpoint').value;options();};
 function setPose(p) {
   const o=item(), old=o[endpoint]; o[endpoint]=p;
   try { validate(scene); notice('已更新 '+name(o.shape)+(endpoint==='start'?'的位置':'的目标')); }
@@ -109,30 +143,13 @@ function setPose(p) {
   options();
 }
 for (const k of ['x','y','angle']) $(k)[k==='angle'?'oninput':'onchange']=()=>setPose({...item()[endpoint],[k]:$(k).valueAsNumber});
-function point(e) {
-  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('board').getScreenCTM().inverse());
-  return {x:p.x,y:-p.y};
-}
-$('board').onpointerdown=e=>{
-  const hit=e.target.closest('[data-kind]');
-  if (!hit || scene.mode!=='normal') return;
-  selected=hit.dataset.shape; endpoint=hit.dataset.kind;
-  drag={id:e.pointerId,at:point(e),old:{...item()[endpoint]}};
-  $('board').setPointerCapture(e.pointerId); options();
+$('remove-piece').onclick=()=>{
+  pending=null;
+  layout(scene.objects.filter(o=>o.shape!==selected).map(o=>o.shape));
 };
-$('board').onpointermove=e=>{
-  if (drag?.id!==e.pointerId) return;
-  const p=point(e);
-  item()[endpoint]={...drag.old,x:Math.round(drag.old.x+p.x-drag.at.x),y:Math.round(drag.old.y+p.y-drag.at.y)};
-  paint();
-};
-function endDrag(e) {
-  if (drag?.id!==e.pointerId) return;
-  const next=item()[endpoint]; item()[endpoint]=drag.old; drag=null;
-  if (e.type==='pointercancel') options(); else setPose(next);
-}
-$('board').onpointerup=endDrag; $('board').onpointercancel=endDrag;
-
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&pending){pending=null;notice('已取消摆放');options();}
+});
 async function request(path, data) {
   const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const v=await r.json(); if(!r.ok) throw Object.assign(Error(v.error||'请求失败'),{status:r.status}); return v;

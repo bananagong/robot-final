@@ -40,7 +40,7 @@
               <button type="button" data-pusht-view="world" aria-pressed="false">三维</button>
             </div>
           </div>
-          <canvas id="pusht-editor" width="680" height="430" role="img" aria-label="T 块和目标轮廓的俯视布局"></canvas>
+          <svg class="placement-board" id="pusht-editor" role="group" aria-label="俯视摆放桌面"></svg>
           <div class="scene-footer pusht-stage-actions">
             <div><span id="pusht-summary" hidden></span><span id="pusht-status" role="status">等待模型服务</span></div>
             <button class="stop-button" id="pusht-stop" hidden><span></span>停止运行</button>
@@ -71,14 +71,14 @@
                 <button class="button secondary" id="pusht-random">随机生成</button>
               </div>
               <div id="pusht-manual" hidden>
-                <p>拖动 T 块和目标轮廓，或输入坐标。虚线框表示各自的中心可移动范围。</p>
-                <div class="pusht-fields">
-                  <label>T 块 X (mm)<input type="number" id="block-x" min="-160" max="10" step="any"></label>
-                  <label>T 块 Y (mm)<input type="number" id="block-y" min="-120" max="120" step="any"></label>
-                  <label>目标 X (mm)<input type="number" id="goal-x" min="-100" max="-40" step="any"></label>
-                  <label>目标 Y (mm)<input type="number" id="goal-y" min="-35" max="35" step="any"></label>
+                <div class="section-heading"><h2>物体</h2></div>
+                <div class="push-palette">
+                  <button type="button" class="palette-card" data-select="block"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 5H35V15H25V35H15V15H5Z" fill="#e77543" stroke="none"/></svg><strong>T 块</strong><span class="palette-state">点击摆放</span></button>
+                  <button type="button" class="palette-card" data-select="goal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 5H35V15H25V35H15V15H5Z" fill="#73926d22" stroke="#73926d" stroke-dasharray="3 2"/></svg><strong>目标轮廓</strong><span class="palette-state">点击摆放</span></button>
                 </div>
-                <label for="block-yaw">T 块朝向 <output id="angle-value"></output></label>
+                <div class="section-heading"><h2>物体属性</h2><span id="active-name"></span></div>
+                <div class="position-fields"><label>X <input id="pose-x" type="number" step="any"> mm</label><label>Y <input id="pose-y" type="number" step="any"> mm</label></div>
+                <div class="rotation-label"><label for="block-yaw">平面旋转</label><output id="angle-value"></output></div>
                 <input id="block-yaw" type="range" min="-180" max="180" step="any">
               </div>
             </fieldset>

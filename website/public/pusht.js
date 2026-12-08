@@ -1,17 +1,18 @@
+import {placementBoard} from './placement-board.js';
 import {RECORD_LIMIT, STATUS_LABELS} from './records.js';
 import {createWorld} from './world.js';
 
 const $ = id => document.getElementById(id);
-const canvas = $('pusht-editor');
-const ctx = canvas.getContext('2d');
+const board = $('pusht-editor');
+let selected = 'block', placing = false;
 const limits = {block: {x: [-.16, .01], y: [-.12, .12]}, goal: {x: [-.10, -.04], y: [-.035, .035]}};
 const shape = [[-.01875,-.075],[.01875,-.075],[.01875,.0375],[.075,.0375],
                [.075,.075],[-.075,.075],[-.075,.0375],[-.01875,.0375]];
 const manualDefault = {block: {x: -.145, y: -.065, yaw: .7}, goal: {x: -.07, y: 0}};
 const recordKey = 'colorlift.pusht.runs.v1';
-const scale = 940;
+
 let manual = structuredClone(manualDefault);
-let preview, drag, world, current, stream, capability;
+let preview, world, current, stream, capability;
 let view = 'editor';
 let lastFrame;
 let previewVersion = 0;
@@ -48,76 +49,72 @@ function post(url, data) {
   return request(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
 }
 
-function toCanvas(x, y) {
-  return [canvas.width / 2 + (x + .075) * scale, canvas.height / 2 - y * scale];
-}
-
-function fromCanvas(event) {
-  const rect = canvas.getBoundingClientRect();
-  return {x: ((event.clientX - rect.left) * canvas.width / rect.width - canvas.width / 2) / scale - .075,
-          y: (canvas.height / 2 - (event.clientY - rect.top) * canvas.height / rect.height) / scale};
-}
-
-function outline(pose) {
-  const a = pose.yaw || 0;
-  ctx.beginPath();
-  shape.forEach(([x, y], index) => {
-    const point = toCanvas(pose.x + x * Math.cos(a) - y * Math.sin(a), pose.y + x * Math.sin(a) + y * Math.cos(a));
-    if (index === 0) ctx.moveTo(...point);
-    else ctx.lineTo(...point);
-  });
-  ctx.closePath();
-}
-
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#e1e7dc';
-  ctx.lineWidth = 1;
-  for (let x = 20; x < canvas.width; x += 20) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height);
-    ctx.stroke();
+const editable = () => mode()==='manual' && view==='editor' && !current && !starting;
+const pose = key => ({x:manual[key].x*1000,y:manual[key].y*1000,angle:(manual[key].yaw||0)*180/Math.PI});
+function updatePose(key, value) {
+  for (const axis of ['x','y']) {
+    const [lo,hi]=limits[key][axis];
+    manual[key][axis]=Math.min(hi,Math.max(lo,value[axis]/1000));
   }
-  for (let y = 15; y < canvas.height; y += 20) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvas.width, y);
-    ctx.stroke();
-  }
-  const scene = mode() === 'manual' ? manual : preview;
-  if (mode() === 'manual') {
-    ctx.setLineDash([5, 5]);
-    for (const [key, {x, y}] of Object.entries(limits)) {
-      ctx.strokeStyle = key === 'block' ? '#be754e' : '#6d9061';
-      ctx.strokeRect(...toCanvas(x[0], y[1]), (x[1] - x[0]) * scale, (y[1] - y[0]) * scale);
+  if(key==='block') manual.block.yaw=value.angle*Math.PI/180;
+  syncManualInputs();
+  draw();
+}
+const renderBoard = placementBoard(board,[-270,-215,115,215],{
+  editable,
+  place(at) {
+    if(!placing)return false;
+    if(['x','y'].some(axis=>at[axis]<limits[selected][axis][0]*1000 || at[axis]>limits[selected][axis][1]*1000)){
+      setStatus('超出此物体的中心可摆放范围，请在虚线框内放置');return true;
     }
-    ctx.setLineDash([]);
+    placing=false;
+    updatePose(selected,{...pose(selected),...at});
+    setStatus('位置已更新');
+    updateButtons();
+    return true;
+  },
+  select(key) {selected=key;syncManualInputs();draw();return pose(key);},
+  move:updatePose,
+  finish(key,original,cancelled) {if(cancelled)updatePose(key,original);}
+});
+function draw(){
+  const scene=mode()==='manual'?manual:preview;
+  const pieces=scene?['goal','block'].map(key=>({
+    id:key, x:scene[key].x*1000,y:scene[key].y*1000,angle:(scene[key].yaw||0)*180/Math.PI,
+    color:key==='goal'?'#73926d':'#e77543',goal:key==='goal',rotatable:key==='block',
+    points:shape.map(([x,y])=>[x*1000,y*1000])
+  })):[];
+  renderBoard(pieces,selected,editable());
+  let range=board.querySelector('.pose-range');
+  if(!range){
+    range=document.createElementNS(board.namespaceURI,'rect');
+    range.setAttribute('class','pose-range');
+    board.insertBefore(range,board.querySelector('.board-pieces'));
   }
-  if (!scene) return;
-  for (const [key, fill, stroke] of [['goal', '#b4d2a4', '#5b894d'], ['block', '#e88453', '#9e4b2c']]) {
-    outline(scene[key]);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
+  const {x,y}=limits[selected];
+  for(const [key,value] of Object.entries({x:x[0]*1000,y:-y[1]*1000,width:(x[1]-x[0])*1000,height:(y[1]-y[0])*1000,
+    fill:'none',stroke:'#9aa98a','stroke-dasharray':'4 5',display:editable()?'inline':'none'}))range.setAttribute(key,value);
+}
+function syncManualInputs(){
+  const p=pose(selected);
+  for(const axis of ['x','y']){
+    const input=$('pose-'+axis);
+    [input.min,input.max]=limits[selected][axis].map(v=>v*1000);
+    input.value=+p[axis].toFixed(3);
+  }
+  $('block-yaw').disabled=selected==='goal';
+  $('block-yaw').value=p.angle;
+  $('angle-value').textContent=selected==='goal'?'固定 0°':Math.round(p.angle)+'°';
+  $('active-name').textContent=selected==='goal'?'目标轮廓':'T 块';
+  for(const card of document.querySelectorAll('[data-select]')){
+    card.classList.toggle('active',card.dataset.select===selected);
+    card.setAttribute('aria-pressed',String(card.dataset.select===selected));
   }
 }
-
-function syncManualInputs() {
-  for (const key of ['block', 'goal']) {
-    for (const axis of ['x', 'y']) $(key + '-' + axis).value = +(manual[key][axis] * 1000).toFixed(3);
-  }
-  const angle = manual.block.yaw * 180 / Math.PI;
-  $('block-yaw').value = angle;
-  $('angle-value').textContent = Math.round(angle) + '°';
-}
-
 function updateButtons() {
   const running = Boolean(current) || starting;
   $('pusht-options').disabled = running;
-  $('pusht-run').disabled = running || !capability?.ready || capability.busy;
+  $('pusht-run').disabled = running || placing || !capability?.ready || capability.busy;
   $('pusht-stop').hidden = !current;
   $('pusht-edit').hidden = running || view === 'editor';
 }
@@ -126,7 +123,8 @@ function showView(next) {
   view = next;
   const editing = next === 'editor';
   $('pusht-workspace').classList.toggle('showing-run', !editing);
-  canvas.hidden = $('pusht-controls').hidden = $('pusht-legend').hidden = !editing;
+  board.toggleAttribute('hidden',!editing);
+  $('pusht-controls').hidden = $('pusht-legend').hidden = !editing;
   $('pusht-live-stage').hidden = $('pusht-view-tabs').hidden = $('pusht-summary').hidden = $('pusht-metrics').hidden = editing;
   $('pusht-stage-title').textContent = editing ? '场景工作区' : '推块画面';
   $('pusht-birdview-pane').hidden = next !== 'birdview';
@@ -146,6 +144,7 @@ function showView(next) {
     world?.resize();
   }
   world?.setActive(next === 'world');
+  if(editing)draw();
   updateButtons();
 }
 
@@ -293,50 +292,28 @@ async function refreshHealth() {
   updateButtons();
 }
 
-canvas.addEventListener('pointerdown', event => {
-  if (mode() !== 'manual' || current || starting) return;
-  const point = fromCanvas(event);
-  const pixel = toCanvas(point.x, point.y);
-  for (const key of ['block', 'goal']) {
-    outline(manual[key]);
-    if (!ctx.isPointInPath(...pixel)) continue;
-    drag = {key, x: point.x - manual[key].x, y: point.y - manual[key].y};
-    canvas.setPointerCapture(event.pointerId);
-    break;
-  }
-});
-canvas.addEventListener('pointermove', event => {
-  if (!drag) return;
-  const point = fromCanvas(event);
-  for (const axis of ['x', 'y']) {
-    const [low, high] = limits[drag.key][axis];
-    manual[drag.key][axis] = Math.min(high, Math.max(low, point[axis] - drag[axis]));
-  }
-  syncManualInputs();
-  draw();
-});
-for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(name, () => { drag = null; });
-for (const key of ['block', 'goal']) {
-  for (const axis of ['x', 'y']) {
-    $(key + '-' + axis).addEventListener('change', event => {
-      const input = event.target;
-      if (Number.isFinite(input.valueAsNumber) && input.checkValidity()) {
-        manual[key][axis] = input.valueAsNumber / 1000;
-        draw();
-      } else {
-        setStatus('坐标超出场景范围');
-        syncManualInputs();
-      }
-    });
-  }
-}
-$('block-yaw').addEventListener('input', event => {
-  manual.block.yaw = event.target.valueAsNumber * Math.PI / 180;
-  $('angle-value').textContent = Math.round(event.target.valueAsNumber) + '°';
-  draw();
-});
+for(const card of document.querySelectorAll('[data-select]')) card.onclick=()=>{
+  selected=card.dataset.select; placing=true;syncManualInputs();draw();
+  updateButtons();
+  setStatus('点击桌面放置'+$('active-name').textContent+'，Esc 取消');
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&placing){placing=false;updateButtons();setStatus(idleStatus());}});
+for(const axis of ['x','y']) $('pose-'+axis).onchange=e=>{
+  placing=false;
+  updateButtons();
+  if(e.target.value===''||!e.target.checkValidity()){setStatus('坐标超出摆放范围');syncManualInputs();return;}
+  updatePose(selected,{...pose(selected),[axis]:e.target.valueAsNumber});
+};
+$('block-yaw').oninput=e=>{
+  placing=false;
+  updateButtons();
+  updatePose('block',{...pose('block'),angle:e.target.valueAsNumber});
+};
 document.querySelectorAll('input[name="mode"]').forEach(input => input.addEventListener('change', () => {
+  placing=false;
   $('pusht-manual').hidden = mode() !== 'manual';
+  updateButtons();
+  setStatus(editable()?'点物体卡片放置，拖动物体或旋转弧调整姿态。':idleStatus());
   draw();
 }));
 $('pusht-seed').addEventListener('change', () => refreshPreview());

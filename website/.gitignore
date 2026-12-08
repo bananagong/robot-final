@@ -1,5 +1,6 @@
 node_modules/
 .env
+.pj7-cloud-target
 *.log
 test-results/
 __pycache__/
